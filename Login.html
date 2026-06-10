@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | STACKLY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black">
+    <!-- Custom Cursor -->
+
+    <!-- Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-reveal">
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="index.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">About
+                    Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <a href="404home.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-start pt-24 pb-12 overflow-y-auto opacity-0 pointer-events-none">
+        <!-- Close Button -->
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Nav Links -->
+        <nav class="flex flex-col items-center gap-5 text-center">
+            <div class="mobile-nav-item">
+                <div class="mobile-dropdown-btn">
+                    <span class="mobile-menu-trigger text-2xl font-black text-white hover:text-lime-400 transition cursor-pointer">HOME</span>
+                    <span class="mobile-arrow">⮟</span>
+                </div>
+                <div class="mobile-submenu">
+                    <a href="index.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 1</a>
+                    <a href="home2.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 2</a>
+                </div>
+            </div>
+            <a href="About.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US
+            </a>
+            <a href="Services.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">SERVICES
+            </a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">BLOG
+            </a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT
+            </a>
+            <a href="Login.html"
+                class="mobile-nav-link text-2xl font-black text-lime-400 transition flex items-center justify-center gap-4">LOGIN
+            </a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD
+            </a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-10 flex gap-5">
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div id="scroll-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Custom Login Styles -->
+    <style>
+        .login-main {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 20px 60px;
+        }
+
+        .login-container {
+            background-color: #0d0d1a;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            width: 850px;
+            max-width: 100%;
+            min-height: 550px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .sign-in-container {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+            background: #0d0d1a;
+        }
+
+        .login-container.right-panel-active .sign-in-container {
+            transform: translateX(100%);
+        }
+
+        .sign-up-container {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+            background: #0d0d1a;
+        }
+
+        .login-container.right-panel-active .sign-up-container {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+            animation: showForm 0.6s;
+        }
+
+        @keyframes showForm {
+
+            0%,
+            49.99% {
+                opacity: 0;
+                z-index: 1;
+            }
+
+            50%,
+            100% {
+                opacity: 1;
+                z-index: 5;
+            }
+        }
+
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out;
+            z-index: 100;
+        }
+
+        .login-container.right-panel-active .overlay-container {
+            transform: translateX(-100%);
+        }
+
+        .overlay {
+            background: #CFFF04;
+            background: linear-gradient(135deg, #CFFF04 0%, #a3c902 100%);
+            color: #000;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .login-container.right-panel-active .overlay {
+            transform: translateX(50%);
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 50px;
+            text-align: center;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .overlay-left {
+            transform: translateX(-20%);
+        }
+
+        .login-container.right-panel-active .overlay-left {
+            transform: translateX(0);
+        }
+
+        .overlay-right {
+            right: 0;
+            transform: translateX(0);
+        }
+
+        .login-container.right-panel-active .overlay-right {
+            transform: translateX(20%);
+        }
+
+        .form-container form {
+            background-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 50px;
+            height: 100%;
+            text-align: center;
+        }
+
+        .form-container h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .social-container {
+            margin: 20px 0;
+        }
+
+        .social-container a {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 5px;
+            height: 45px;
+            width: 45px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .social-container a:hover {
+            background: #CFFF04;
+            color: #000;
+            border-color: #CFFF04;
+        }
+
+        .form-container span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .form-container input {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 12px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-container input:focus {
+            border-color: #CFFF04;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .form-container a {
+            color: #888;
+            font-size: 13px;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: color 0.3s ease;
+        }
+
+        .form-container a:hover {
+            color: #CFFF04;
+        }
+
+        .login-btn {
+            border-radius: 50px;
+            border: none;
+            background-color: #CFFF04;
+            color: #000;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 15px 45px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(207, 255, 4, 0.2);
+        }
+
+        .login-btn:active {
+            transform: scale(0.95);
+        }
+
+        .login-btn.ghost {
+            background-color: transparent;
+            border: 2px solid #000;
+            color: #000;
+        }
+
+        .login-btn.ghost:hover {
+            background: #000;
+            color: #CFFF04;
+        }
+
+        .overlay-panel h1 {
+            color: #000;
+            font-weight: 900;
+            margin: 0 0 15px;
+        }
+
+        .overlay-panel p {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 20px;
+            letter-spacing: 0.5px;
+            margin: 20px 0 30px;
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                width: 100%;
+                min-height: 620px;
+                display: block;
+                border-radius: 30px;
+                position: relative;
+                margin-bottom: 40px;
+            }
+
+            .form-container {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100% !important;
+                height: 100%;
+                padding: 40px 0;
+                transform: none !important;
+                transition: opacity 0.3s ease;
+            }
+
+            .sign-in-container {
+                z-index: 2;
+                opacity: 1;
+            }
+
+            .login-container.right-panel-active .sign-in-container {
+                opacity: 0;
+                z-index: 1;
+                pointer-events: none;
+            }
+
+            .sign-up-container {
+                z-index: 1;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .login-container.right-panel-active .sign-up-container {
+                opacity: 1;
+                z-index: 5;
+                pointer-events: all;
+                transform: none !important;
+            }
+
+            .overlay-container {
+                display: none;
+            }
+
+            .form-container form {
+                padding: 0 20px;
+            }
+
+            .mobile-switch-link {
+                display: block !important;
+                margin-top: 30px !important;
+                margin-bottom: 20px !important;
+                color: #CFFF04 !important;
+                font-weight: 700;
+                cursor: pointer;
+                font-size: 14px !important;
+            }
+        }
+
+        .mobile-switch-link {
+            display: none;
+        }
+    </style>
+
+    <main class="login-main">
+        <div class="login-container" id="login-container">
+            <!-- Sign Up Form -->
+            <div class="form-container sign-up-container">
+                <form id="signUpForm" action="404home.html">
+                    <h1>Create Account</h1>
+                    <div class="social-container">
+                        <a href="404home.html"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="404home.html"><i class="fa-brands fa-google"></i></a>
+                        <a href="404home.html"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    <span>or use your email for registration</span>
+                    <input type="text" id="upName" placeholder="Name" />
+                    <input type="email" id="upEmail" placeholder="Email" />
+                    <input type="password" id="upPassword" placeholder="Password" />
+                    <button type="submit" class="login-btn">Sign Up</button>
+                    <a href="javascript:void(0)" class="mobile-switch-link" id="mobileSignin">Already have an account?
+                        Sign In</a>
+                </form>
+            </div>
+
+            <!-- Sign In Form -->
+            <div class="form-container sign-in-container">
+                <form id="signInForm" action="404home.html">
+                    <h1>Sign In</h1>
+                    <div class="social-container">
+                        <a href="404home.html"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="404home.html"><i class="fa-brands fa-google"></i></a>
+                        <a href="404home.html"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    <span>or use your account</span>
+                    <input type="email" id="inEmail" placeholder="Email" />
+                    <input type="password" id="inPassword" placeholder="Password" />
+                    <a href="404home.html">Forgot your password?</a>
+                    <button type="submit" class="login-btn">Sign In</button>
+                    <a href="javascript:void(0)" class="mobile-switch-link" id="mobileSignup">Don't have an account?
+                        Sign Up</a>
+                </form>
+            </div>
+
+            <!-- Overlay -->
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h1>Welcome Back!</h1>
+                        <p>To keep connected with us please login with your personal info</p>
+                        <button class="login-btn ghost" id="signIn">Sign In</button>
+                    </div>
+                    <div class="overlay-panel overlay-right">
+                        <h1>Hello, Friend!</h1>
+                        <p>Enter your personal details and start journey with us</p>
+                        <button class="login-btn ghost" id="signUp">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-32 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">&copy; 2026 STACKLY Digital Agency. Built with Precision.
+                </p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="#" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="#" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initPremiumPolishes() {
+            // Sliding Logic
+            const signUpButton = document.getElementById('signUp');
+            const signInButton = document.getElementById('signIn');
+            const container = document.getElementById('login-container');
+
+            if (signUpButton && signInButton && container) {
+                signUpButton.addEventListener('click', () => {
+                    container.classList.add("right-panel-active");
+                });
+
+                signInButton.addEventListener('click', () => {
+                    container.classList.remove("right-panel-active");
+                });
+
+                // Mobile specific switches
+                const mobileSignup = document.getElementById('mobileSignup');
+                const mobileSignin = document.getElementById('mobileSignin');
+
+                if (mobileSignup) {
+                    mobileSignup.addEventListener('click', () => {
+                        container.classList.add("right-panel-active");
+                    });
+                }
+
+                if (mobileSignin) {
+                    mobileSignin.addEventListener('click', () => {
+                        container.classList.remove("right-panel-active");
+                    });
+                }
+            }
+
+            // Form Validation and Redirection Logic
+            const signUpForm = document.getElementById('signUpForm');
+            const signInForm = document.getElementById('signInForm');
+
+            if (signUpForm) {
+                signUpForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('upName').value.trim();
+                    const email = document.getElementById('upEmail').value.trim();
+                    const pass = document.getElementById('upPassword').value.trim();
+
+                    if (!name || !email || !pass) {
+                        alert('fill the details');
+                    } else {
+                        window.location.href = '404home.html';
+                    }
+                });
+            }
+
+            if (signInForm) {
+                signInForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('inEmail').value.trim();
+                    const pass = document.getElementById('inPassword').value.trim();
+
+                    if (!email || !pass) {
+                        alert('fill the details');
+                    } else {
+                        window.location.href = '404home.html';
+                    }
+                });
+            }
+
+            // Stroke Heading Reveal
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            // Directional Content LTR
+            ScrollTrigger.batch(".anim-content-ltr", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Directional Image RTL
+            ScrollTrigger.batch(".anim-image-rtl", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Counter Animation
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        let count = { val: 0 };
+                        gsap.to(count, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.floor(count.val).toString().padStart(2, '0') + suffix;
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // Initialize after DOM is ready
+        window.addEventListener('load', initPremiumPolishes);
+    </script>
+</body>
+
+</html>

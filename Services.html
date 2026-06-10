@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | STACKLY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Remix Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <style>
+        /* ===== Size Fixes for Existing Sections ===== */
+        #why-heading {
+            font-size: clamp(2.5rem, 8vw, 4.5rem) !important;
+            line-height: 1.1;
+        }
+
+        .why-section {
+            padding: clamp(4rem, 10vw, 6rem) clamp(1.5rem, 5vw, 6rem) !important;
+        }
+
+        .geo-img-1,
+        .geo-img-2 {
+            max-height: 340px;
+        }
+
+        #capabilities h2 {
+            font-size: clamp(2rem, 4vw, 3rem) !important;
+        }
+
+        .capabilities-section {
+            padding-top: 60px;
+        }
+
+        .pricing-section {
+            padding: 80px 0 !important;
+        }
+
+        /* ===== Service Overview Section ===== */
+        .svc-overview-section {
+            background: #0a0a0a;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .svc-overview-section::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(163, 230, 53, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .svc-overview-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(163, 230, 53, 0.08);
+            border: 1px solid rgba(163, 230, 53, 0.25);
+            color: #a3e635;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .svc-overview-card {
+            position: relative;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            cursor: default;
+        }
+
+        .svc-overview-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(163, 230, 53, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .svc-overview-card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .svc-overview-card:hover .svc-overview-card-img {
+            transform: scale(1.07);
+        }
+
+        .svc-overview-card-body {
+            padding: 28px;
+        }
+
+        .svc-overview-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(163, 230, 53, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #a3e635;
+            margin-bottom: 16px;
+        }
+
+        .svc-overview-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .svc-overview-card p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .svc-overview-card-number {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.04);
+            line-height: 1;
+        }
+
+        /* ===== Our Solution Section ===== */
+        .our-solution-section {
+            background: #000;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .solution-item {
+            display: flex;
+            gap: 24px;
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .solution-item:last-child {
+            border-bottom: none;
+        }
+
+        .solution-item-num {
+            font-size: 13px;
+            font-weight: 900;
+            color: #a3e635;
+            min-width: 36px;
+            padding-top: 4px;
+        }
+
+        .solution-item-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #a3e635;
+            transition: transform 0.3s ease;
+        }
+
+        .solution-item:hover .solution-item-icon {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .solution-item-body h4 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .solution-item-body p {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .solution-img-wrap {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .solution-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .solution-stat-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: #000;
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .solution-stat-badge .stat-num {
+            font-size: 28px;
+            font-weight: 900;
+            color: #a3e635;
+            line-height: 1;
+        }
+
+        .solution-stat-badge .stat-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* ===== Technologies Section ===== */
+        .tech-section {
+            background: #000;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-section::after {
+            content: '';
+            position: absolute;
+            bottom: -300px;
+            right: -300px;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(163, 230, 53, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .tech-tab-btn {
+            padding: 10px 22px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tech-tab-btn.active,
+        .tech-tab-btn:hover {
+            background: #a3e635;
+            color: #000;
+            border-color: #a3e635;
+        }
+
+        .tech-grid-panel {
+            display: none;
+        }
+
+        .tech-grid-panel.active {
+            display: grid;
+        }
+
+        .tech-logo-card {
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.35s ease;
+            cursor: default;
+        }
+
+        .tech-logo-card:hover {
+            background: #1a1a1a;
+            border-color: rgba(163, 230, 53, 0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .tech-logo-card i {
+            font-size: 32px;
+            color: #a3e635;
+        }
+
+        .tech-logo-card span {
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .tech-progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .tech-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a3e635, #65a30d);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tech-skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        /* ===== Premium Stroke Heading Animation ===== */
+        .gsap-stroke-heading {
+            -webkit-text-stroke: 1px rgba(207, 255, 4, 0.3);
+            color: transparent;
+            transition: color 0.5s ease;
+            display: inline-block;
+        }
+
+        .gsap-stroke-heading.is-active {
+            color: #CFFF04 !important;
+            -webkit-text-stroke: 0px transparent;
+        }
+
+        /* Visibility Improvements */
+        .text-gray-400 {
+            color: #aaaaaa !important;
+        }
+
+        .text-gray-500 {
+            color: #888888 !important;
+        }
+
+        /* Mobile grid refinement */
+        @media (max-width: 640px) {
+            #svc-ov-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .tech-grid-panel {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px;
+            }
+
+            .pricing-card {
+                flex-direction: column !important;
+            }
+
+            .pricing-card>div {
+                width: 100% !important;
+            }
+        }
+
+        /* ===== SERVICES HERO PREMIUM ===== */
+        .services-hero-premium {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .services-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .sh-word {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .sh-char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px) rotateX(-90deg);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(207, 255, 4, 0.08) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body class="bg-black">
+    <!-- Custom Cursor -->
+
+    <!-- Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-reveal">
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="index.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">About
+                    Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html" class="nav-link text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <a href="404home.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-start pt-24 pb-12 overflow-y-auto opacity-0 pointer-events-none">
+        <!-- Close Button -->
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Nav Links -->
+        <nav class="flex flex-col items-center gap-5 text-center">
+            <div class="mobile-nav-item">
+                <div class="mobile-dropdown-btn">
+                    <span class="mobile-menu-trigger text-2xl font-black text-white hover:text-lime-400 transition cursor-pointer">HOME</span>
+                    <span class="mobile-arrow">⮟</span>
+                </div>
+                <div class="mobile-submenu">
+                    <a href="index.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 1</a>
+                    <a href="home2.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 2</a>
+                </div>
+            </div>
+            <a href="About.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US
+            </a>
+            <a href="Services.html"
+                class="mobile-nav-link text-2xl font-black text-lime-400 transition flex items-center justify-center gap-4">SERVICES
+            </a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">BLOG
+            </a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT
+            </a>
+            <a href="Login.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">LOGIN
+            </a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD
+            </a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-10 flex gap-5">
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div id="scroll-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Content Section -->
+    <main class="min-h-screen">
+        <!-- PREMIUM HERO SECTION -->
+        <section class="services-hero-premium">
+            <!-- Space Background -->
+            <div class="services-hero-bg">
+                <div class="stars"></div>
+                <div class="twinkling"></div>
+                <div class="clouds"></div>
+            </div>
+
+            <div class="hero-glow"></div>
+
+            <div class="container mx-auto px-6 md:px-24 relative z-10 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="mb-8 opacity-0 -translate-y-4" id="hero-pill">
+                        <span
+                            class="px-5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-[10px] font-black uppercase tracking-[0.4em] text-lime-400 inline-flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse"></span> Our Dedicated
+                            Services
+                        </span>
+                    </div>
+
+                    <h1 class="text-5xl md:text-8xl lg:text-9xl font-black text-white leading-[0.9] tracking-tighter mb-8"
+                        id="services-hero-title">
+                        <div class="sh-word">VISIONARY</div><br>
+                        <div class="sh-word text-lime-400">DEVELOPMENT.</div>
+                    </h1>
+
+                    <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed opacity-0 translate-y-6"
+                        id="hero-sub">
+                        Transforming bold ideas into high-performance digital realities with precision engineering and
+                        limitless creativity.
+                    </p>
+
+                    <div class="mt-12 flex flex-col sm:flex-row gap-6 opacity-0 translate-y-6" id="hero-btns">
+                        <a href="./404home.html"
+                            class="px-10 py-5 bg-lime-400 text-black font-black uppercase tracking-widest text-xs rounded-full hover:bg-white transition-all duration-500 shadow-2xl shadow-lime-400/20">
+                            Start Your Venture
+                        </a>
+                        <a href="./404home.html"
+                            class="px-10 py-5 bg-white/5 backdrop-blur-md border border-white/10 text-white font-black uppercase tracking-widest text-xs rounded-full hover:bg-white/10 transition-all duration-500">
+                            Explore Solutions
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 opacity-0" id="hero-scroll">
+                <div class="flex flex-col items-center gap-3">
+                    <span class="text-[9px] font-black text-white/30 uppercase tracking-[0.5em]">Scroll</span>
+                    <div class="w-px h-12 bg-gradient-to-b from-lime-400/50 to-transparent"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="services" class="why-section py-20 px-6 md:px-24">
+            <div class="topo-overlay"></div>
+            <div class="container mx-auto relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-20">
+                    <!-- Left Column (Images) -->
+                    <div class="lg:w-1/2 relative">
+                        <div class="relative" id="why-images">
+                            <div class="geo-img-1"
+                                style="background-image: url('./toWEBP (7)/modern-equipped-computer-lab.webp');">
+                            </div>
+                            <div class="geo-img-2"
+                                style="background-image: url('./toWEBP (7)/standard-quality-control-concept-m.webp');">
+                            </div>
+                        </div>
+
+                        <!-- Play Reel Badge -->
+                        <div class="rotating-badge-container absolute -top-10 -right-5" id="play-reel-badge">
+                            <svg class="rotating-svg" viewBox="0 0 100 100">
+                                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                                    fill="transparent" />
+                                <text class="fill-black font-black text-[12px] uppercase">
+                                    <textPath xlink:href="#circlePath">PLAY REEL - PLAY REEL - PLAY REEL -</textPath>
+                                </text>
+                            </svg>
+                            <div class="badge-icon-inner"><i class="fa-solid fa-play text-black"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Content) -->
+                    <div class="lg:w-1/2 space-y-8" id="why-content">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-[2px] bg-lime-400"></div>
+                            <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Why Choose
+                                Us</span>
+                        </div>
+                        <h2 class="text-4xl md:text-7xl font-bold leading-tight text-white" id="why-heading">
+                            We Are Digital Creative <br class="hidden md:block"> <span
+                                class="gsap-stroke-heading">Agency In London</span>
+                        </h2>
+                        <p class="text-gray-400 text-lg max-w-xl">
+                            We are web designers, developers, project managers, and digital marketing professionals
+                            dedicated to Creative and solutions using the latest trend.
+                        </p>
+
+                        <!-- Stats List -->
+                        <div class="space-y-4 pt-6 border-t border-[#333]">
+                            <div class="stat-list-item">
+                                <i class="fa-solid fa-arrow-right arrow-lime -rotate-45 text-lime-400"></i>
+                                <span class="stat-text text-gray-300">692% Campaign ROI Exceeds</span>
+                            </div>
+                            <div class="stat-list-item">
+                                <i class="fa-solid fa-arrow-right arrow-lime -rotate-45 text-lime-400"></i>
+                                <span class="stat-text text-gray-300">8x The Number Of Keywords Sending</span>
+                            </div>
+                            <div class="stat-list-item">
+                                <i class="fa-solid fa-arrow-right arrow-lime -rotate-45 text-lime-400"></i>
+                                <span class="stat-text text-gray-300">296% Increase In Organic Traffic</span>
+                            </div>
+                            <div class="stat-list-item">
+                                <i class="fa-solid fa-arrow-right arrow-lime -rotate-45 text-lime-400"></i>
+                                <span class="stat-text text-gray-300">Sed Ut Perspiciatis Unde</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-12 pt-8">
+                            <a href="404home.html"
+                                class="bg-zinc-900/50 backdrop-blur-md border border-white/10 text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-lime-400 hover:text-black hover:border-lime-400 transition-all">
+                                Read More
+                            </a>
+
+                            <!-- Certified Badge -->
+                            <div class="rotating-badge-container scale-75" id="certified-badge">
+                                <svg class="rotating-svg" viewBox="0 0 100 100">
+                                    <path id="certifiedPath"
+                                        d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                                        fill="transparent" />
+                                    <text class="fill-lime-400 font-black text-[13px] uppercase">
+                                        <textPath xlink:href="#certifiedPath">CERTIFIED - CERTIFIED - </textPath>
+                                    </text>
+                                </svg>
+                                <div class="badge-icon-inner"><i class="fa-solid fa-check text-lime-400"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Carousel Section -->
+        <section class="py-20 bg-black px-6 md:px-24 overflow-hidden">
+            <div class="container mx-auto">
+                <div class="swiper mySwiper opacity-0">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="feature-card">
+                                <div class="card-image-wrap">
+                                    <img src="./toWEBP (7)/pexels-creationhill-1681010.webp" alt="Cyber Security">
+                                </div>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-shield-halved icon"></i>
+                                    <div class="card-arrow text-black"><i
+                                            class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                    <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Best Top Cyber Security</h3>
+                                    <p class="text-gray-400 text-sm">Protecting your digital assets with cutting-edge
+                                        security solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide">
+                            <div class="feature-card">
+                                <div class="card-image-wrap">
+                                    <img src="./toWEBP (7)/serviceman-server-hub-checking-documentation-supercomputers.webp"
+                                        alt="IT Support">
+                                </div>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-server icon"></i>
+                                    <div class="card-arrow text-black"><i
+                                            class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                    <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Managed IT Support</h3>
+                                    <p class="text-gray-400 text-sm">Reliable IT infrastructure management for seamless
+                                        operations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide">
+                            <div class="feature-card">
+                                <div class="card-image-wrap">
+                                    <img src="./toWEBP (7)/modern-equipped-computer-lab.webp" alt="Cloud Computing">
+                                </div>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-cloud icon"></i>
+                                    <div class="card-arrow text-black"><i
+                                            class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                    <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Cloud Computing</h3>
+                                    <p class="text-gray-400 text-sm">Scalable cloud solutions to drive business agility
+                                        and
+                                        growth.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="swiper-slide">
+                            <div class="feature-card">
+                                <div class="card-image-wrap">
+                                    <img src="./toWEBP (7)/person-working-html-computer.webp"
+                                        alt="Software Development">
+                                </div>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-code icon"></i>
+                                    <div class="card-arrow text-black"><i
+                                            class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                    <h3 class="text-2xl font-bold mb-4 mt-8 text-white">App Development</h3>
+                                    <p class="text-gray-400 text-sm">Custom software tailored to your specific business
+                                        needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="swiper-slide">
+                            <div class="feature-card">
+                                <div class="card-image-wrap">
+                                    <img src="./toWEBP (7)/slidebean-txoG5VLqsjM-unsplash.webp" alt="Digital Strategy">
+                                </div>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-chart-line icon"></i>
+                                    <div class="card-arrow text-black"><i
+                                            class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                    <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Digital Strategy</h3>
+                                    <p class="text-gray-400 text-sm">Expert guidance to navigate the digital landscape
+                                        effectively.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="swiper-pagination mt-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Capabilities Section -->
+        <section id="capabilities" class="capabilities-section relative bg-black overflow-hidden pt-12">
+            <!-- Marquee Ribbons -->
+            <div class="marquee-containers space-y-2 mb-32">
+                <div class="marquee-ribbon bg-lime-400 py-6 overflow-hidden flex whitespace-nowrap">
+                    <div class="marquee-inner flex gap-8 animate-scroll-left">
+                        <span class="text-4xl md:text-6xl font-black text-black">- CORE CONTRIBUTORS - DEVOPS - ZK
+                            ENGINEERS - BACKERS </span>
+                        <span class="text-4xl md:text-6xl font-black text-black">- CORE CONTRIBUTORS - DEVOPS - ZK
+                            ENGINEERS - BACKERS </span>
+                    </div>
+                </div>
+                <div
+                    class="marquee-ribbon bg-black border-y border-white/20 py-6 overflow-hidden flex whitespace-nowrap">
+                    <div class="marquee-inner-reverse flex gap-8 animate-scroll-right">
+                        <span class="text-4xl md:text-6xl font-black text-white">- CORE CONTRIBUTORS - DEVOPS - ZK
+                            ENGINEERS - BACKERS </span>
+                        <span class="text-4xl md:text-6xl font-black text-white">- CORE CONTRIBUTORS - DEVOPS - ZK
+                            ENGINEERS - BACKERS </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-6 md:px-24 pb-32 relative z-10">
+                <!-- Header -->
+                <div class="text-center mb-24 opacity-0 translate-y-10" id="capabilities-header">
+                    <div class="flex items-center justify-center gap-4 mb-6">
+                        <div class="w-12 h-[2px] bg-lime-400"></div>
+                        <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Our
+                            Capabilities</span>
+                    </div>
+                    <h2 class="text-4xl md:text-7xl font-bold text-white max-w-4xl mx-auto leading-tight">
+                        We Believe In The Power Of <br class="hidden md:block"> <span
+                            class="gsap-stroke-heading">Individual Contribution</span>
+                    </h2>
+                </div>
+
+                <!-- Hub and Spoke Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12" id="capabilities-hub">
+                    <!-- Left Spoke Cards -->
+                    <div class="lg:col-span-3 space-y-24">
+                        <div class="capability-card-wrap flex items-center gap-6 group">
+                            <div class="capability-card" data-tilt data-tilt-max="15">
+                                <i class="fa-solid fa-crosshairs text-3xl mb-4 text-black"></i>
+                                <h4 class="text-xl font-bold text-black mb-2">Market Trends Analysis</h4>
+                                <p class="text-gray-600 text-sm">We are web designers, developers, project managers
+                                    digital</p>
+                            </div>
+                        </div>
+                        <div class="capability-card-wrap flex items-center gap-6 group">
+                            <div class="capability-card" data-tilt data-tilt-max="15">
+                                <i class="fa-solid fa-share-nodes text-3xl mb-4 text-black"></i>
+                                <h4 class="text-xl font-bold text-black mb-2">Technology Enabling</h4>
+                                <p class="text-gray-600 text-sm">We are web designers, developers, project managers
+                                    digital</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Hub -->
+                    <div class="lg:col-span-6 flex justify-center relative py-20" id="capabilities-center">
+                        <div class="absolute inset-0 flex items-center justify-center -z-10 overflow-hidden">
+                            <div class="hub-x-shape"></div>
+                        </div>
+                        <div class="w-[380px] h-[550px] bg-cover bg-center rounded-[190px] shadow-2xl overflow-hidden border-8 border-black z-20"
+                            style="background-image: url('./toWEBP (7)/leader5.webp');">
+                        </div>
+                    </div>
+
+                    <!-- Right Spoke Cards -->
+                    <div class="lg:col-span-3 space-y-24">
+                        <div class="capability-card-wrap flex flex-row-reverse items-center gap-6 group">
+                            <div class="capability-card" data-tilt data-tilt-max="15">
+                                <i class="fa-solid fa-globe text-3xl mb-4 text-black"></i>
+                                <h4 class="text-xl font-bold text-black mb-2">Solution Design</h4>
+                                <p class="text-gray-600 text-sm">We are web designers, developers, project managers
+                                    digital</p>
+                            </div>
+                        </div>
+                        <div class="capability-card-wrap flex flex-row-reverse items-center gap-6 group">
+                            <div class="capability-card" data-tilt data-tilt-max="15">
+                                <i class="fa-solid fa-lightbulb text-3xl mb-4 text-black"></i>
+                                <h4 class="text-xl font-bold text-black mb-2">Mobile-First Systems</h4>
+                                <p class="text-gray-600 text-sm">We are web designers, developers, project managers
+                                    digital</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Price Section -->
+        <section id="pricing" class="pricing-section py-20 bg-zinc-950 relative overflow-hidden">
+            <div class="wavy-pattern opacity-10"></div>
+            <div class="container mx-auto px-6 md:px-24 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+                    <!-- Left Column -->
+                    <div class="pricing-left">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-[2px] bg-lime-400"></div>
+                            <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Our Price</span>
+                        </div>
+                        <h2 class="text-4xl md:text-6xl font-bold text-white mb-16 leading-tight">
+                            We Believe Power Of <br class="hidden md:block"> <span
+                                class="gsap-stroke-heading">Individual Contribution</span>
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <!-- Vertical Tabs -->
+                            <div class="pricing-tabs flex flex-col gap-6">
+                                <div class="pricing-tab active" data-tier="essential">
+                                    <span class="tab-label">Essential</span>
+                                </div>
+                                <div class="pricing-tab" data-tier="premium">
+                                    <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                                </div>
+                                <div class="pricing-tab" data-tier="professional">
+                                    <span class="tab-label">Professional</span>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="pricing-context">
+                                <p class="text-gray-500 mb-10 leading-relaxed">
+                                    We are web designers, developers, project managers digital agency dedicated to
+                                    creating high-impact solutions.
+                                </p>
+                                <div
+                                    class="counter-block p-8 rounded-3xl bg-black/40 border border-white/5 backdrop-blur-sm">
+                                    <div class="text-6xl font-black text-lime-400 mb-2 flex items-center">
+                                        <span class="counter-value" data-target="15" data-suffix="k+">0</span>
+                                    </div>
+                                    <p class="text-xs font-bold text-gray-400 uppercase tracking-widest leading-none">
+                                        Year's Experience <br> Digital Agency</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="pricing-card-container">
+                        <div
+                            class="pricing-card flex flex-col md:flex-row bg-zinc-900 border border-white/5 rounded-[40px] shadow-2xl overflow-hidden">
+                            <div class="p-10 md:w-3/5 flex flex-col">
+                                <div class="mb-8">
+                                    <h3 class="text-4xl font-bold text-white mb-2" id="tier-title">Professional</h3>
+                                    <p class="text-gray-400 text-sm">Great for Basic ui/ux design Needs</p>
+                                </div>
+
+                                <div class="mb-10 flex items-baseline gap-2">
+                                    <span class="text-6xl font-black text-lime-400">$100</span>
+                                    <span class="text-gray-500 font-bold">/Month</span>
+                                </div>
+
+                                <div class="mb-10">
+                                    <h4 class="text-sm font-black uppercase tracking-widest text-white mb-4">What's
+                                        Included:</h4>
+                                    <ul class="space-y-3">
+                                        <li class="flex items-center gap-3 text-sm font-medium text-gray-400">
+                                            <div class="w-2 h-2 rounded-full bg-lime-400"></div> 100% Better Results
+                                        </li>
+                                        <li class="flex items-center gap-3 text-sm font-medium text-gray-400">
+                                            <div class="w-2 h-2 rounded-full bg-lime-400"></div> Valuable Industry
+                                            Insights
+                                        </li>
+                                        <li class="flex items-center gap-3 text-sm font-medium text-gray-400">
+                                            <div class="w-2 h-2 rounded-full bg-lime-400"></div> Priority 24/7 Support
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <a href="404home.html"
+                                    class="w-full sm:w-auto bg-[#CFFF04] text-black px-10 py-4 rounded-full font-black uppercase text-xs flex items-center justify-center gap-2 hover:scale-105 transition-transform mt-auto group">
+                                    Get Started Now
+                                    <i
+                                        class="fa-solid fa-arrow-up rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                                </a>
+                            </div>
+                            <div class="md:w-2/5 relative min-h-[300px]">
+                                <div class="absolute inset-0 bg-cover bg-center"
+                                    style="background-image: url('./toWEBP (7)/lf2.webp');">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== SERVICE OVERVIEW SECTION ===== -->
+    <section class="svc-overview-section" id="service-overview">
+        <div class="container mx-auto px-6 md:px-20 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16 opacity-0 translate-y-8" id="svc-ov-header">
+                <span class="svc-overview-pill"><i class="ri-layout-grid-line"></i> Service Overview</span>
+                <h2 class="text-3xl md:text-5xl font-black text-white leading-tight mt-4">
+                    Everything Your Business<br><span class="text-lime-400">Needs to Thrive</span>
+                </h2>
+                <p class="text-slate-400 mt-5 max-w-xl mx-auto text-sm leading-7">
+                    From infrastructure to innovation — we cover every layer of your IT ecosystem with
+                    precision-engineered solutions.
+                </p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="svc-ov-grid">
+                <!-- Card 1 -->
+                <div class="svc-overview-card">
+                    <span class="svc-overview-card-number">01</span>
+                    <div class="h-48 md:h-64 overflow-hidden">
+                        <img src="./toWEBP (7)/system-administrators-monitoring-ai-llm-visualization-data-center-with-server-racks-rows-it.webp"
+                            class="svc-overview-card-img w-full h-full object-cover" alt="Data Center">
+                    </div>
+                    <div class="svc-overview-card-body">
+                        <div class="svc-overview-card-icon"><i class="ri-server-2-line"></i></div>
+                        <h3>Data Center Management</h3>
+                        <p>Enterprise-grade server rooms, 24/7 monitoring, and redundant power systems ensuring 99.9%
+                            uptime for your critical infrastructure.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="svc-overview-card">
+                    <span class="svc-overview-card-number">02</span>
+                    <div class="h-48 md:h-64 overflow-hidden">
+                        <img src="./toWEBP (7)/sumup-XmgPX5-IT0k-unsplash.webp"
+                            class="svc-overview-card-img w-full h-full object-cover" alt="Cloud Services">
+                    </div>
+                    <div class="svc-overview-card-body">
+                        <div class="svc-overview-card-icon"><i class="ri-cloud-line"></i></div>
+                        <h3>Cloud Solutions</h3>
+                        <p>Seamless cloud migration, hybrid environments, and auto-scaling infrastructure that grows
+                            exactly with your business demands.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="svc-overview-card">
+                    <span class="svc-overview-card-number">03</span>
+                    <div class="h-48 md:h-64 overflow-hidden">
+                        <img src="./toWEBP (7)/person-working-html-computer.webp"
+                            class="svc-overview-card-img w-full h-full object-cover" alt="Web Development">
+                    </div>
+                    <div class="svc-overview-card-body">
+                        <div class="svc-overview-card-icon"><i class="ri-code-s-slash-line"></i></div>
+                        <h3>Software Development</h3>
+                        <p>Custom web and mobile applications built with modern frameworks, delivering performance,
+                            scalability, and beautiful UX.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="svc-overview-card">
+                    <span class="svc-overview-card-number">04</span>
+                    <div class="overflow-hidden">
+                        <img src="./toWEBP (7)/technician-using-pc-data-center-update-server-tech-configuring-equipment.webp"
+                            class="svc-overview-card-img" alt="IT Support">
+                    </div>
+                    <div class="svc-overview-card-body">
+                        <div class="svc-overview-card-icon"><i class="ri-tools-line"></i></div>
+                        <h3>Managed IT Support</h3>
+                        <p>Proactive helpdesk, remote monitoring, and onsite technicians who resolve issues before they
+                            impact your business operations.</p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="svc-overview-card">
+                    <span class="svc-overview-card-number">05</span>
+                    <div class="overflow-hidden">
+                        <img src="./toWEBP (7)/annie-spratt-QckxruozjRg-unsplash.webp" class="svc-overview-card-img"
+                            alt="Cybersecurity">
+                    </div>
+                    <div class="svc-overview-card-body">
+                        <div class="svc-overview-card-icon"><i class="ri-shield-check-line"></i></div>
+                        <h3>Cybersecurity</h3>
+                        <p>End-to-end protection covering threat detection, penetration testing, compliance auditing,
+                            and real-time incident response.</p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="svc-overview-card">
+                    <span class="svc-overview-card-number">06</span>
+                    <div class="overflow-hidden">
+                        <img src="./toWEBP (7)/slidebean-txoG5VLqsjM-unsplash.webp" class="svc-overview-card-img"
+                            alt="IT Consulting">
+                    </div>
+                    <div class="svc-overview-card-body">
+                        <div class="svc-overview-card-icon"><i class="ri-lightbulb-line"></i></div>
+                        <h3>IT Consulting</h3>
+                        <p>Strategic technology roadmaps, vendor selection, digital transformation planning — aligning
+                            IT investments with business goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OUR SOLUTION / WHAT WE OFFER SECTION ===== -->
+    <section class="our-solution-section" id="our-solution">
+        <div class="container mx-auto px-6 md:px-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <!-- Left: Solution List -->
+                <div id="sol-list" class="opacity-0 -translate-x-10">
+                    <span class="svc-overview-pill"
+                        style="background:rgba(0,0,0,0.06);border-color:rgba(0,0,0,0.12);color:#000;">
+                        <i class="ri-checkbox-circle-line"></i> Our Solution
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-black text-white mt-4 mb-8 leading-tight">
+                        What We Offer<br>To <span class="text-lime-500">Your Business</span>
+                    </h2>
+
+                    <div class="solution-item">
+                        <span class="solution-item-num">01</span>
+                        <div class="solution-item-icon"><i class="ri-dashboard-3-line"></i></div>
+                        <div class="solution-item-body">
+                            <h4>Unified IT Management Dashboard</h4>
+                            <p>A single pane of glass for your entire IT environment — monitor servers, cloud resources,
+                                endpoints, and alerts in real time.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-item-num">02</span>
+                        <div class="solution-item-icon"><i class="ri-loop-right-line"></i></div>
+                        <div class="solution-item-body">
+                            <h4>Automated Backup & Recovery</h4>
+                            <p>Scheduled off-site backups with instant recovery options, ensuring your data is always
+                                protected and business continuity is guaranteed.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-item-num">03</span>
+                        <div class="solution-item-icon"><i class="ri-satellite-line"></i></div>
+                        <div class="solution-item-body">
+                            <h4>24/7 Network Monitoring</h4>
+                            <p>Active alerts, bandwidth monitoring, and anomaly detection keeping your network healthy
+                                around the clock with zero blind spots.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-item-num">04</span>
+                        <div class="solution-item-icon"><i class="ri-open-arm-line"></i></div>
+                        <div class="solution-item-body">
+                            <h4>Scalable Growth Architecture</h4>
+                            <p>Infrastructure that scales seamlessly as your team and user base grow — from startup to
+                                enterprise without re-platforming.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Image with stat badge -->
+                <div class="solution-img-wrap min-h-[350px] md:min-h-[520px] opacity-0 translate-y-10" id="sol-img">
+                    <img src="./toWEBP (7)/modern-equipped-computer-lab.webp" alt="Our Solution"
+                        class="w-full h-[350px] md:h-[520px] object-cover">
+                    <div class="solution-stat-badge">
+                        <div>
+                            <div class="stat-num">500+</div>
+                        </div>
+                        <div class="stat-label">Projects<br>Delivered</div>
+                        <div style="width: 1px; height: 40px; background: rgba(255,255,255,0.1); margin: 0 8px;"></div>
+                        <div>
+                            <div class="stat-num">15+</div>
+                        </div>
+                        <div class="stat-label">Years of<br>Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECHNOLOGIES / TOOLS SECTION ===== -->
+    <section class="tech-section" id="technologies">
+        <div class="container mx-auto px-6 md:px-20 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-14 opacity-0 translate-y-8" id="tech-header">
+                <span class="svc-overview-pill"><i class="ri-cpu-line"></i> Technologies & Tools</span>
+                <h2 class="text-3xl md:text-5xl font-black text-white mt-4 leading-tight">
+                    Built With the <span class="text-lime-400">Best in the Industry</span>
+                </h2>
+                <p class="text-slate-400 mt-4 max-w-lg mx-auto text-sm leading-7">
+                    We leverage cutting-edge technologies and proven platforms to deliver reliable, modern, and
+                    future-ready solutions.
+                </p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="tech-tabs">
+                <button class="tech-tab-btn active" data-panel="infra">Infrastructure</button>
+                <button class="tech-tab-btn" data-panel="dev">Development</button>
+                <button class="tech-tab-btn" data-panel="security">Security</button>
+                <button class="tech-tab-btn" data-panel="cloud">Cloud</button>
+            </div>
+
+            <!-- Panels -->
+            <div id="tech-panel-infra" class="tech-grid-panel active grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+                <div class="tech-logo-card"><i class="ri-server-line"></i><span>Linux</span></div>
+                <div class="tech-logo-card"><i class="ri-hard-drive-2-line"></i><span>VMware</span></div>
+                <div class="tech-logo-card"><i class="ri-wifi-line"></i><span>Cisco</span></div>
+                <div class="tech-logo-card"><i class="ri-database-2-line"></i><span>PostgreSQL</span></div>
+                <div class="tech-logo-card"><i class="ri-router-line"></i><span>Fortinet</span></div>
+                <div class="tech-logo-card"><i class="ri-cpu-line"></i><span>Dell EMC</span></div>
+            </div>
+            <div id="tech-panel-dev" class="tech-grid-panel grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+                <div class="tech-logo-card"><i class="ri-reactjs-line"></i><span>React</span></div>
+                <div class="tech-logo-card"><i class="ri-nodejs-line"></i><span>Node.js</span></div>
+                <div class="tech-logo-card"><i class="ri-code-s-slash-line"></i><span>TypeScript</span></div>
+                <div class="tech-logo-card"><i class="ri-terminal-box-line"></i><span>Python</span></div>
+                <div class="tech-logo-card"><i class="ri-github-line"></i><span>GitHub</span></div>
+                <div class="tech-logo-card"><i class="ri-docker-line"></i><span>Docker</span></div>
+            </div>
+            <div id="tech-panel-security" class="tech-grid-panel grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+                <div class="tech-logo-card"><i class="ri-shield-keyhole-line"></i><span>Crowdstrike</span></div>
+                <div class="tech-logo-card"><i class="ri-lock-2-line"></i><span>Palo Alto</span></div>
+                <div class="tech-logo-card"><i class="ri-eye-line"></i><span>Splunk</span></div>
+                <div class="tech-logo-card"><i class="ri-alarm-warning-line"></i><span>SentinelOne</span></div>
+                <div class="tech-logo-card"><i class="ri-key-2-line"></i><span>HashiCorp</span></div>
+                <div class="tech-logo-card"><i class="ri-radar-line"></i><span>Nessus</span></div>
+            </div>
+            <div id="tech-panel-cloud" class="tech-grid-panel grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+                <div class="tech-logo-card"><i class="ri-amazon-line"></i><span>AWS</span></div>
+                <div class="tech-logo-card"><i class="ri-microsoft-line"></i><span>Azure</span></div>
+                <div class="tech-logo-card"><i class="ri-google-line"></i><span>GCP</span></div>
+                <div class="tech-logo-card"><i class="ri-cloud-fill"></i><span>Cloudflare</span></div>
+                <div class="tech-logo-card"><i class="ri-instance-line"></i><span>Kubernetes</span></div>
+                <div class="tech-logo-card"><i class="ri-code-box-line"></i><span>Terraform</span></div>
+            </div>
+
+            <!-- Skill Bars -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-20 opacity-0 translate-y-10" id="tech-skills">
+                <div>
+                    <h3 class="text-white font-black text-xl mb-8">Expertise Levels</h3>
+                    <div class="tech-skill-row">
+                        <div class="tech-skill-label"><span>Cloud Infrastructure</span><span>96%</span></div>
+                        <div class="tech-progress-bar">
+                            <div class="tech-progress-fill" data-width="96"></div>
+                        </div>
+                    </div>
+                    <div class="tech-skill-row">
+                        <div class="tech-skill-label"><span>Cybersecurity</span><span>92%</span></div>
+                        <div class="tech-progress-bar">
+                            <div class="tech-progress-fill" data-width="92"></div>
+                        </div>
+                    </div>
+                    <div class="tech-skill-row">
+                        <div class="tech-skill-label"><span>DevOps & Automation</span><span>89%</span></div>
+                        <div class="tech-progress-bar">
+                            <div class="tech-progress-fill" data-width="89"></div>
+                        </div>
+                    </div>
+                    <div class="tech-skill-row">
+                        <div class="tech-skill-label"><span>Software Development</span><span>94%</span></div>
+                        <div class="tech-progress-bar">
+                            <div class="tech-progress-fill" data-width="94"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden min-h-[280px]">
+                    <img src="./toWEBP (7)/serviceman-server-hub-checking-documentation-supercomputers.webp"
+                        alt="Tech Team" class="w-full h-full object-cover absolute inset-0">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="text-white font-black text-2xl leading-tight">Industry-Leading<br>Technology Stack</p>
+                        <p class="text-lime-400 text-sm mt-2 font-semibold">Certified across 20+ platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-32 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">© 2026 STACKLY Digital Agency. Built with Precision.</p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ===== SERVICES HERO ANIMATIONS =====
+        function initServicesHero() {
+            const tl = gsap.timeline();
+
+            // Split title into characters for animation
+            const title = document.querySelector("#services-hero-title");
+            if (title) {
+                const words = title.querySelectorAll(".sh-word");
+                words.forEach(word => {
+                    const text = word.textContent;
+                    word.innerHTML = "";
+                    [...text].forEach(char => {
+                        const span = document.createElement("span");
+                        span.textContent = char;
+                        span.className = "sh-char";
+                        word.appendChild(span);
+                    });
+                });
+            }
+
+            tl.to("#hero-pill", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.5 })
+                .to(".sh-char", {
+                    opacity: 1,
+                    y: 0,
+                    rotateX: 0,
+                    stagger: 0.03,
+                    duration: 1,
+                    ease: "expo.out"
+                }, "-=0.4")
+                .to("#hero-sub", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
+                .to("#hero-btns", { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
+                .to("#hero-scroll", { opacity: 1, duration: 1 }, "-=0.2");
+        }
+
+        // Initialize animations on load
+        window.addEventListener("load", () => {
+            initServicesHero();
+            initPremiumPolishes();
+        });
+
+        // ===== SHARED PREMIUM ANIMATIONS =====
+        function initPremiumPolishes() {
+            // Stroke Heading Reveal
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            // Counter Animation Fix
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        let count = { val: 0 };
+                        gsap.to(count, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.floor(count.val).toString().padStart(2, '0') + suffix;
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // ===== SERVICE OVERVIEW Animations =====
+        gsap.to("#svc-ov-header", {
+            opacity: 1, y: 0, duration: 1, ease: "power3.out",
+            scrollTrigger: { trigger: "#svc-ov-header", start: "top 85%", once: true }
+        });
+        gsap.fromTo("#svc-ov-grid .svc-overview-card",
+            { opacity: 0, y: 50 },
+            {
+                opacity: 1, y: 0, duration: 0.7, stagger: 0.12, ease: "power3.out",
+                scrollTrigger: { trigger: "#svc-ov-grid", start: "top 85%", once: true }
+            }
+        );
+
+        // ===== OUR SOLUTION Animations =====
+        gsap.to("#sol-list", {
+            opacity: 1, x: 0, duration: 1.1, ease: "power4.out",
+            scrollTrigger: { trigger: "#our-solution", start: "top 75%", once: true }
+        });
+        gsap.to("#sol-img", {
+            opacity: 1, y: 0, duration: 1.1, ease: "power4.out", delay: 0.25,
+            scrollTrigger: { trigger: "#our-solution", start: "top 75%", once: true }
+        });
+        gsap.fromTo("#sol-list .solution-item",
+            { opacity: 0, x: -30 },
+            {
+                opacity: 1, x: 0, duration: 0.6, stagger: 0.14, ease: "power2.out",
+                scrollTrigger: { trigger: "#sol-list", start: "top 80%", once: true }
+            }
+        );
+
+        // ===== TECHNOLOGIES Animations =====
+        gsap.to("#tech-header", {
+            opacity: 1, y: 0, duration: 1, ease: "power3.out",
+            scrollTrigger: { trigger: "#tech-header", start: "top 85%", once: true }
+        });
+        gsap.fromTo(".tech-logo-card",
+            { opacity: 0, scale: 0.85 },
+            {
+                opacity: 1, scale: 1, duration: 0.5, stagger: 0.07, ease: "back.out(1.4)",
+                scrollTrigger: { trigger: "#tech-tabs", start: "top 80%", once: true }
+            }
+        );
+        // Skill bars
+        ScrollTrigger.create({
+            trigger: "#tech-skills",
+            start: "top 80%",
+            once: true,
+            onEnter: () => {
+                gsap.to("#tech-skills", { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" });
+                document.querySelectorAll(".tech-progress-fill").forEach(bar => {
+                    bar.style.width = bar.getAttribute("data-width") + "%";
+                });
+            }
+        });
+
+        // ===== TECH TAB SWITCHING =====
+        const tabBtns = document.querySelectorAll(".tech-tab-btn");
+        const panels = document.querySelectorAll(".tech-grid-panel");
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.panel;
+                tabBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                panels.forEach(p => {
+                    if (p.id === "tech-panel-" + target) {
+                        p.classList.add("active");
+                        gsap.fromTo(p.querySelectorAll(".tech-logo-card"),
+                            { opacity: 0, y: 20 },
+                            { opacity: 1, y: 0, duration: 0.45, stagger: 0.06, ease: "power2.out" }
+                        );
+                    } else {
+                        p.classList.remove("active");
+                    }
+                });
+            });
+        });
+
+        // Initialize Swiper
+        const swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                },
+            },
+            on: {
+                init: function () {
+                    gsap.to(".mySwiper", { opacity: 1, duration: 1, ease: "power2.out" });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

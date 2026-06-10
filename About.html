@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | STACKLY - Building the Future</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black text-white">
+    <!-- Custom Cursor -->
+
+    <!-- Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-reveal">
+        </a>
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="index.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link text-lime-400 transition flex items-center gap-1">About Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <a href="404home.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-start pt-24 pb-12 overflow-y-auto opacity-0 pointer-events-none">
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <nav class="flex flex-col items-center gap-5 text-center">
+            <div class="mobile-nav-item">
+                <div class="mobile-dropdown-btn">
+                    <span class="mobile-menu-trigger text-2xl font-black text-white hover:text-lime-400 transition cursor-pointer">HOME</span>
+                    <span class="mobile-arrow">⮟</span>
+                </div>
+                <div class="mobile-submenu">
+                    <a href="index.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 1</a>
+                    <a href="home2.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 2</a>
+                </div>
+            </div>
+            <a href="About.html"
+                class="mobile-nav-link text-2xl font-black text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US</a>
+            <a href="Services.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">SERVICES</a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">BLOG</a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT</a>
+            <a href="Login.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">LOGIN</a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD</a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-10 flex gap-5">
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <main>
+        <!-- About Hero Section — Premium Animated -->
+        <section id="about-hero-premium"
+            class="about-hero-premium relative min-h-screen flex flex-col justify-center overflow-hidden bg-black pt-24">
+
+            <!-- Ambient Glow Orbs -->
+            <div class="ah-orb ah-orb-1"></div>
+            <div class="ah-orb ah-orb-2"></div>
+            <div class="ah-orb ah-orb-3"></div>
+
+            <!-- Grid Lines Background -->
+            <div class="ah-grid-bg" aria-hidden="true"></div>
+
+            <!-- Space Backdrop (kept from original) -->
+            <div class="background-container absolute inset-0 overflow-hidden pointer-events-none opacity-25">
+                <div class="stars"></div>
+                <div class="twinkling"></div>
+                <div class="clouds"></div>
+                <img src="./toWEBP (7)/moon-localized.webp" alt="" class="moon-asset">
+            </div>
+
+            <!-- Horizontal scan line -->
+            <div class="ah-scan-line" aria-hidden="true"></div>
+
+            <!-- Main Content -->
+            <div class="container mx-auto px-6 md:px-16 relative z-10 text-center">
+
+                <!-- Pill Badge -->
+                <div class="ah-badge" id="ah-badge">
+                    <span class="ah-badge-dot"></span>
+                    <span class="text-[11px] font-black uppercase tracking-[0.25em] text-lime-400">Our Story
+                        &nbsp;/&nbsp; Who We Are</span>
+                </div>
+
+                <!-- Main Heading — split into chars for animation -->
+                <h1 class="ah-heading" id="ah-heading" aria-label="Engineering Precision.">
+                    <span class="ah-word" id="ah-word-1">
+                        <span class="ah-char" style="--i:0">E</span><span class="ah-char" style="--i:1">n</span><span
+                            class="ah-char" style="--i:2">g</span><span class="ah-char" style="--i:3">i</span><span
+                            class="ah-char" style="--i:4">n</span><span class="ah-char" style="--i:5">e</span><span
+                            class="ah-char" style="--i:6">e</span><span class="ah-char" style="--i:7">r</span><span
+                            class="ah-char" style="--i:8">i</span><span class="ah-char" style="--i:9">n</span><span
+                            class="ah-char" style="--i:10">g</span>
+                    </span>
+                    <br>
+                    <span class="ah-word ah-word-lime" id="ah-word-2">
+                        <span class="ah-char" style="--i:11">P</span><span class="ah-char" style="--i:12">r</span><span
+                            class="ah-char" style="--i:13">e</span><span class="ah-char" style="--i:14">c</span><span
+                            class="ah-char" style="--i:15">i</span><span class="ah-char" style="--i:16">s</span><span
+                            class="ah-char" style="--i:17">i</span><span class="ah-char" style="--i:18">o</span><span
+                            class="ah-char" style="--i:19">n</span><span class="ah-char ah-dot" style="--i:20">.</span>
+                    </span>
+                </h1>
+
+                <!-- Subtitle — slides up -->
+                <p class="ah-subtitle" id="ah-subtitle">
+                    We are a team of visionary engineers and designers dedicated to pushing<br class="hidden md:block">
+                    the boundaries of what's possible in the <span class="text-lime-400 font-semibold">digital
+                        frontier.</span>
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="ah-cta-row" id="ah-cta">
+                    <a href="404home.html" class="ah-btn-primary">Start a Project <i
+                            class="fa-solid fa-arrow-right ml-2 text-sm"></i></a>
+                    <a href="404home.html" class="ah-btn-ghost">Our Mission <i
+                            class="fa-solid fa-chevron-down ml-2 text-sm"></i></a>
+                </div>
+            </div>
+
+            <!-- Running Marquee Ticker (bottom of hero) -->
+            <div class="ah-ticker-wrap" aria-hidden="true">
+                <div class="ah-ticker-track">
+                    <span class="ah-tick-item">Engineering Precision</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Digital Innovation</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Visionary Design</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Scalable Solutions</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Frontier Technology</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Human-Centric Code</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="ah-tick-item">Engineering Precision</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Digital Innovation</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Visionary Design</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Scalable Solutions</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Frontier Technology</span>
+                    <span class="ah-tick-sep">✦</span>
+                    <span class="ah-tick-item">Human-Centric Code</span>
+                    <span class="ah-tick-sep">✦</span>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="ah-scroll-indicator" id="ah-scroll-ind">
+                <span class="ah-scroll-text">Scroll</span>
+                <div class="ah-scroll-line">
+                    <div class="ah-scroll-dot"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inline styles for the premium hero (scoped) -->
+        <style>
+            /* ===== ABOUT HERO PREMIUM ===== */
+            #about-hero-premium {
+                background: #000;
+                font-family: 'Outfit', 'Poppins', sans-serif;
+            }
+
+            /* Orbs */
+            .ah-orb {
+                position: absolute;
+                border-radius: 50%;
+                pointer-events: none;
+                filter: blur(120px);
+            }
+
+            .ah-orb-1 {
+                width: 650px;
+                height: 650px;
+                background: radial-gradient(circle, rgba(207, 255, 4, 0.12) 0%, transparent 70%);
+                top: -15%;
+                left: -10%;
+                animation: ah-float 8s ease-in-out infinite;
+            }
+
+            .ah-orb-2 {
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(207, 255, 4, 0.08) 0%, transparent 70%);
+                bottom: 5%;
+                right: -8%;
+                animation: ah-float 10s ease-in-out infinite reverse;
+            }
+
+            .ah-orb-3 {
+                width: 300px;
+                height: 300px;
+                background: radial-gradient(circle, rgba(207, 255, 4, 0.06) 0%, transparent 70%);
+                top: 50%;
+                left: 45%;
+                animation: ah-float 6s ease-in-out infinite 2s;
+            }
+
+            @keyframes ah-float {
+
+                0%,
+                100% {
+                    transform: translateY(0px) scale(1);
+                }
+
+                50% {
+                    transform: translateY(-30px) scale(1.05);
+                }
+            }
+
+            /* Grid Background */
+            .ah-grid-bg {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background-image:
+                    linear-gradient(rgba(207, 255, 4, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(207, 255, 4, 0.04) 1px, transparent 1px);
+                background-size: 70px 70px;
+                mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 50%, transparent 100%);
+                -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 50%, transparent 100%);
+            }
+
+            /* Scan line */
+            .ah-scan-line {
+                position: absolute;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(207, 255, 4, 0.5), transparent);
+                top: 0;
+                animation: ah-scan 5s linear infinite;
+                pointer-events: none;
+            }
+
+            @keyframes ah-scan {
+                0% {
+                    top: 0%;
+                    opacity: 1;
+                }
+
+                90% {
+                    opacity: 0.5;
+                }
+
+                100% {
+                    top: 100%;
+                    opacity: 0;
+                }
+            }
+
+            /* Badge */
+            .ah-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                background: rgba(207, 255, 4, 0.07);
+                border: 1px solid rgba(207, 255, 4, 0.25);
+                padding: 8px 20px;
+                border-radius: 999px;
+                margin-bottom: 2.5rem;
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            .ah-badge-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #CFFF04;
+                box-shadow: 0 0 8px #CFFF04;
+                animation: ah-pulse 2s ease-in-out infinite;
+            }
+
+            @keyframes ah-pulse {
+
+                0%,
+                100% {
+                    box-shadow: 0 0 6px #CFFF04;
+                }
+
+                50% {
+                    box-shadow: 0 0 18px #CFFF04, 0 0 30px rgba(207, 255, 4, 0.4);
+                }
+            }
+
+            /* Heading */
+            .ah-heading {
+                font-size: clamp(3.5rem, 10vw, 8.5rem);
+                font-weight: 900;
+                line-height: 1.0;
+                letter-spacing: -0.03em;
+                color: #fff;
+                margin-bottom: 2.5rem;
+                overflow: visible;
+            }
+
+            .ah-word {
+                display: inline-block;
+                white-space: nowrap;
+            }
+
+            .ah-word-lime {
+                color: #CFFF04;
+            }
+
+            .ah-char {
+                display: inline-block;
+                opacity: 0;
+                transform: translateY(80px) rotate(8deg);
+                will-change: transform, opacity;
+            }
+
+            .ah-dot {
+                color: #CFFF04;
+            }
+
+            /* Subtitle */
+            .ah-subtitle {
+                font-size: clamp(1rem, 2vw, 1.25rem);
+                color: rgba(255, 255, 255, 0.5);
+                max-width: 680px;
+                margin: 0 auto 3rem;
+                line-height: 1.8;
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            /* CTA Row */
+            .ah-cta-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .ah-btn-primary {
+                display: inline-flex;
+                align-items: center;
+                background: #CFFF04;
+                color: #000;
+                padding: 1rem 2.5rem;
+                border-radius: 999px;
+                font-weight: 900;
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                text-decoration: none;
+            }
+
+            .ah-btn-primary:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(207, 255, 4, 0.5);
+            }
+
+            .ah-btn-ghost {
+                display: inline-flex;
+                align-items: center;
+                color: rgba(255, 255, 255, 0.6);
+                font-weight: 700;
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 1rem 2.5rem;
+                border-radius: 999px;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+            .ah-btn-ghost:hover {
+                border-color: rgba(207, 255, 4, 0.4);
+                color: #CFFF04;
+            }
+
+            /* Ticker */
+            .ah-ticker-wrap {
+                position: absolute;
+                bottom: 60px;
+                left: 0;
+                right: 0;
+                overflow: hidden;
+                border-top: 1px solid rgba(207, 255, 4, 0.1);
+                border-bottom: 1px solid rgba(207, 255, 4, 0.1);
+                padding: 14px 0;
+                background: rgba(0, 0, 0, 0.4);
+                backdrop-filter: blur(4px);
+            }
+
+            .ah-ticker-track {
+                display: flex;
+                align-items: center;
+                width: max-content;
+                animation: ah-ticker 28s linear infinite;
+                gap: 0;
+            }
+
+            .ah-ticker-track:hover {
+                animation-play-state: paused;
+            }
+
+            @keyframes ah-ticker {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+            .ah-tick-item {
+                font-size: 0.78rem;
+                font-weight: 800;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.45);
+                white-space: nowrap;
+                padding: 0 2.5rem;
+                transition: color 0.3s;
+            }
+
+            .ah-ticker-track:hover .ah-tick-item {
+                color: rgba(255, 255, 255, 0.7);
+            }
+
+            .ah-tick-sep {
+                color: #CFFF04;
+                font-size: 0.7rem;
+                flex-shrink: 0;
+            }
+
+            /* Scroll Indicator */
+            .ah-scroll-indicator {
+                position: absolute;
+                bottom: 135px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                opacity: 0;
+                animation: ah-fade-in-up 1s ease 2.5s forwards;
+            }
+
+            .ah-scroll-text {
+                font-size: 0.65rem;
+                font-weight: 800;
+                letter-spacing: 0.3em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.3);
+            }
+
+            .ah-scroll-line {
+                width: 1px;
+                height: 50px;
+                background: rgba(255, 255, 255, 0.1);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .ah-scroll-dot {
+                width: 1px;
+                height: 50%;
+                background: #CFFF04;
+                position: absolute;
+                top: -50%;
+                animation: ah-scroll-run 1.8s ease-in-out infinite;
+            }
+
+            @keyframes ah-scroll-run {
+                0% {
+                    top: -50%;
+                }
+
+                100% {
+                    top: 150%;
+                }
+            }
+
+            @keyframes ah-fade-in-up {
+                to {
+                    opacity: 1;
+                }
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .ah-ticker-wrap {
+                    bottom: 50px;
+                }
+
+                .ah-scroll-indicator {
+                    bottom: 120px;
+                }
+
+                .ah-cta-row {
+                    flex-direction: column;
+                }
+            }
+        </style>
+
+        <!-- Hero Animation Script -->
+        <script>
+            (function () {
+                function initAboutHero() {
+                    if (typeof gsap === 'undefined') {
+                        setTimeout(initAboutHero, 100);
+                        return;
+                    }
+                    var chars = document.querySelectorAll('.ah-char');
+                    var badge = document.getElementById('ah-badge');
+                    var subtitle = document.getElementById('ah-subtitle');
+                    var cta = document.getElementById('ah-cta');
+
+                    var tl = gsap.timeline({ delay: 0.6 });
+
+                    // Badge slides down
+                    tl.to(badge, {
+                        opacity: 1, y: 0, duration: 0.7,
+                        ease: 'power3.out'
+                    });
+
+                    // Each letter staggers in
+                    tl.to(chars, {
+                        opacity: 1, y: 0, rotate: 0,
+                        duration: 0.6,
+                        stagger: 0.035,
+                        ease: 'back.out(1.4)'
+                    }, '-=0.3');
+
+                    // Subtitle slides up
+                    tl.to(subtitle, {
+                        opacity: 1, y: 0,
+                        duration: 0.9,
+                        ease: 'power3.out'
+                    }, '-=0.4');
+
+                    // CTA fades in
+                    tl.to(cta, {
+                        opacity: 1, y: 0,
+                        duration: 0.7,
+                        ease: 'power3.out'
+                    }, '-=0.5');
+                }
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initAboutHero);
+                } else {
+                    initAboutHero();
+                }
+            })();
+        </script>
+
+        <!-- Our Mission Section — Redesigned -->
+        <section class="ms-section" id="mission">
+
+            <!-- Ambient background orbs -->
+            <div class="ms-orb ms-orb-a"></div>
+            <div class="ms-orb ms-orb-b"></div>
+            <!-- Subtle horizontal divider line that draws in -->
+            <div class="ms-top-line" id="ms-top-line"></div>
+
+            <div class="container mx-auto px-6 md:px-20">
+                <div class="ms-grid">
+
+                    <!-- ══════ LEFT — Content ══════ -->
+                    <div class="ms-content" id="ms-content">
+
+                        <!-- Eyebrow label -->
+                        <div class="ms-eyebrow" id="ms-eyebrow">
+                            <span class="ms-eyebrow-num">01.</span>
+                            <span class="ms-eyebrow-text">Our Purpose</span>
+                        </div>
+
+                        <!-- Stroke Heading -->
+                        <h2 class="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight anim-content-ltr">
+                            Empowering Global<br> <span class="gsap-stroke-heading">Visionaries.</span>
+                        </h2>
+
+                        <!-- Body paragraph -->
+                        <p class="ms-para" id="ms-para">
+                            Our mission is to bridge the gap between complex engineering and human-centric design.
+                            We believe that technology should be a <strong class="text-white">multiplier for human
+                                potential</strong>, not a barrier.
+                        </p>
+
+                        <!-- Animated accent line -->
+                        <div class="ms-accent-line" id="ms-accent-line">
+                            <div class="ms-accent-fill"></div>
+                        </div>
+
+                        <!-- Two-column mini stats -->
+                        <div class="ms-cols" id="ms-cols">
+                            <div class="ms-col-item">
+                                <div class="ms-col-icon"><i class="fa-solid fa-eye"></i></div>
+                                <h4 class="ms-col-title">Vision</h4>
+                                <p class="ms-col-body">To be the bedrock of the world's most innovative digital
+                                    infrastructures.</p>
+                            </div>
+                            <div class="ms-col-item">
+                                <div class="ms-col-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <h4 class="ms-col-title">Strategy</h4>
+                                <p class="ms-col-body">Combining elite engineering talent with agile design
+                                    methodologies.</p>
+                            </div>
+                        </div>
+
+                        <!-- CTA link -->
+                        <a href="Services.html" class="ms-cta" id="ms-cta">
+                            Explore Our Services
+                            <span class="ms-cta-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+
+                    <!-- ══════ RIGHT — Image ══════ -->
+                    <div class="ms-image-wrap" id="ms-image-wrap">
+                        <!-- Glow halo behind image -->
+                        <div class="ms-image-glow"></div>
+                        <!-- Corner accent decorations -->
+                        <div class="ms-corner ms-corner-tl"></div>
+                        <div class="ms-corner ms-corner-br"></div>
+                        <!-- Main image -->
+                        <div class="ms-img-inner" id="ms-img-inner">
+                            <img src="./toWEBP (7)/sumup-XmgPX5-IT0k-unsplash.webp" alt="Our Mission" class="ms-img">
+                            <!-- Overlay gradient -->
+                            <div class="ms-img-overlay"></div>
+                        </div>
+                        <!-- Floating badge -->
+                        <div class="ms-float-badge" id="ms-float-badge">
+                            <span class="ms-badge-icon"><i class="fa-solid fa-rocket"></i></span>
+                            <div>
+                                <p class="ms-badge-title">Innovation First</p>
+                                <p class="ms-badge-sub">Since 2020</p>
+                            </div>
+                        </div>
+                        <!-- Year tag -->
+                        <div class="ms-year-tag">
+                            <span>EST.</span><span class="ms-year-num">2020</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section Styles -->
+        <style>
+            /* ===== MISSION SECTION ===== */
+            .ms-section {
+                position: relative;
+                padding: 120px 0 140px;
+                background: #000;
+                overflow: hidden;
+            }
+
+            /* Orbs */
+            .ms-orb {
+                position: absolute;
+                border-radius: 50%;
+                pointer-events: none;
+                filter: blur(100px);
+            }
+
+            .ms-orb-a {
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(207, 255, 4, 0.09) 0%, transparent 70%);
+                top: 0;
+                left: -100px;
+            }
+
+            .ms-orb-b {
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(207, 255, 4, 0.06) 0%, transparent 70%);
+                bottom: 0;
+                right: -80px;
+            }
+
+            /* Top decorative line */
+            .ms-top-line {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 1px;
+                width: 0;
+                background: linear-gradient(90deg, transparent, rgba(207, 255, 4, 0.4), transparent);
+                transition: width 1.2s ease;
+            }
+
+            .ms-top-line.ms-line-active {
+                width: 100%;
+            }
+
+            /* Grid */
+            .ms-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+                align-items: center;
+            }
+
+            @media (max-width: 1024px) {
+                .ms-grid {
+                    grid-template-columns: 1fr;
+                    gap: 60px;
+                }
+
+                .ms-image-wrap {
+                    order: -1;
+                }
+            }
+
+            /* Eyebrow */
+            .ms-eyebrow {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 2rem;
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            .ms-eyebrow-num {
+                font-size: 0.7rem;
+                font-weight: 900;
+                letter-spacing: 0.3em;
+                color: #CFFF04;
+                text-transform: uppercase;
+            }
+
+            .ms-eyebrow-text {
+                font-size: 0.7rem;
+                font-weight: 900;
+                letter-spacing: 0.3em;
+                color: rgba(255, 255, 255, 0.4);
+                text-transform: uppercase;
+            }
+
+            /* ── Heading (single element stroke→fill) ── */
+            .ms-heading-wrap {
+                position: relative;
+                margin-bottom: 2.5rem;
+            }
+
+            .ms-solid-heading {
+                font-size: clamp(2.8rem, 6vw, 5.5rem);
+                font-weight: 900;
+                line-height: 1.1;
+                letter-spacing: -0.03em;
+                color: #fff;
+                opacity: 0;
+                margin: 0;
+            }
+
+            /* First word — animates from stroke outline to solid white */
+            .ms-stroke-word {
+                display: inline;
+                color: transparent;
+                -webkit-text-stroke: 1.5px #CFFF04;
+            }
+
+            /* Second line (lime) — animates from stroke to lime fill */
+            .ms-lime-word {
+                display: block;
+                color: transparent;
+                -webkit-text-stroke: 1.5px #CFFF04;
+            }
+
+            /* Body text */
+            .ms-para {
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 1.05rem;
+                line-height: 1.85;
+                max-width: 520px;
+                margin-bottom: 2rem;
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            /* Accent line */
+            .ms-accent-line {
+                width: 100%;
+                height: 2px;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 999px;
+                overflow: hidden;
+                margin-bottom: 2.5rem;
+                opacity: 0;
+            }
+
+            .ms-accent-fill {
+                height: 100%;
+                width: 0;
+                background: linear-gradient(90deg, #CFFF04, rgba(207, 255, 4, 0.2));
+                border-radius: 999px;
+                transition: width 1.4s ease 0.3s;
+            }
+
+            .ms-accent-line.ms-active .ms-accent-fill {
+                width: 70%;
+            }
+
+            /* Two column mini cards */
+            .ms-cols {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                margin-bottom: 2.5rem;
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            .ms-col-item {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 20px;
+                padding: 22px;
+                transition: border-color 0.3s ease, background 0.3s ease;
+            }
+
+            .ms-col-item:hover {
+                border-color: rgba(207, 255, 4, 0.25);
+                background: rgba(207, 255, 4, 0.04);
+            }
+
+            .ms-col-icon {
+                width: 40px;
+                height: 40px;
+                background: rgba(207, 255, 4, 0.1);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #CFFF04;
+                font-size: 1rem;
+                margin-bottom: 14px;
+            }
+
+            .ms-col-title {
+                font-size: 1rem;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 8px;
+            }
+
+            .ms-col-body {
+                font-size: 0.8rem;
+                color: rgba(255, 255, 255, 0.4);
+                line-height: 1.6;
+            }
+
+            /* CTA */
+            .ms-cta {
+                display: inline-flex;
+                align-items: center;
+                gap: 14px;
+                font-size: 0.8rem;
+                font-weight: 900;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: #fff;
+                text-decoration: none;
+                opacity: 0;
+                transform: translateY(20px);
+                transition: color 0.3s ease;
+            }
+
+            .ms-cta:hover {
+                color: #CFFF04;
+            }
+
+            .ms-cta-arrow {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                border: 1.5px solid rgba(255, 255, 255, 0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+            }
+
+            .ms-cta:hover .ms-cta-arrow {
+                border-color: #CFFF04;
+                background: #CFFF04;
+                color: #000;
+                transform: rotate(45deg);
+            }
+
+            /* ── Image right side ── */
+            .ms-image-wrap {
+                position: relative;
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            .ms-image-glow {
+                position: absolute;
+                inset: -20px;
+                background: radial-gradient(ellipse, rgba(207, 255, 4, 0.12) 0%, transparent 70%);
+                filter: blur(40px);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            .ms-corner {
+                position: absolute;
+                width: 50px;
+                height: 50px;
+                border-color: rgba(207, 255, 4, 0.4);
+                border-style: solid;
+                pointer-events: none;
+                z-index: 5;
+            }
+
+            .ms-corner-tl {
+                top: -10px;
+                left: -10px;
+                border-width: 2px 0 0 2px;
+                border-radius: 6px 0 0 0;
+            }
+
+            .ms-corner-br {
+                bottom: -10px;
+                right: -10px;
+                border-width: 0 2px 2px 0;
+                border-radius: 0 0 6px 0;
+            }
+
+            .ms-img-inner {
+                border-radius: 40px;
+                overflow: hidden;
+                position: relative;
+                z-index: 2;
+            }
+
+            .ms-img {
+                width: 100%;
+                height: 600px;
+                object-fit: cover;
+                display: block;
+                filter: grayscale(60%);
+                transition: filter 1s ease, transform 1.2s ease;
+            }
+
+            .ms-image-wrap:hover .ms-img {
+                filter: grayscale(0%);
+                transform: scale(1.04);
+            }
+
+            .ms-img-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 50%);
+                pointer-events: none;
+            }
+
+            /* Floating badge */
+            .ms-float-badge {
+                position: absolute;
+                bottom: 40px;
+                left: -30px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                background: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(207, 255, 4, 0.2);
+                padding: 16px 22px;
+                border-radius: 20px;
+                z-index: 10;
+                opacity: 0;
+                transform: translateX(-20px);
+                animation: ms-badge-float 4s ease-in-out infinite;
+            }
+
+            @keyframes ms-badge-float {
+
+                0%,
+                100% {
+                    transform: translateY(0px);
+                }
+
+                50% {
+                    transform: translateY(-8px);
+                }
+            }
+
+            .ms-badge-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: #CFFF04;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #000;
+                font-size: 1.1rem;
+                flex-shrink: 0;
+            }
+
+            .ms-badge-title {
+                font-size: 0.85rem;
+                font-weight: 800;
+                color: #fff;
+            }
+
+            .ms-badge-sub {
+                font-size: 0.7rem;
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+            /* Year tag */
+            .ms-year-tag {
+                position: absolute;
+                top: 30px;
+                right: -20px;
+                background: #CFFF04;
+                color: #000;
+                padding: 10px 18px;
+                border-radius: 12px;
+                font-size: 0.65rem;
+                font-weight: 900;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                z-index: 10;
+                gap: 2px;
+            }
+
+            .ms-year-num {
+                font-size: 1.3rem;
+                letter-spacing: -1px;
+            }
+
+            @media (max-width: 768px) {
+                .ms-float-badge {
+                    left: 10px;
+                    bottom: 15px;
+                }
+
+                .ms-year-tag {
+                    right: 10px;
+                }
+
+                .ms-img {
+                    height: 380px;
+                }
+
+                .ms-solid-heading {
+                    min-height: 150px;
+                    font-size: 2.4rem;
+                }
+
+                .ms-cols {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+
+        <!-- Mission Section Animation Script -->
+        <script>
+            (function () {
+                function initMission() {
+                    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+                        setTimeout(initMission, 120);
+                        return;
+                    }
+                    gsap.registerPlugin(ScrollTrigger);
+
+                    var section = document.querySelector('.ms-section');
+                    var topLine = document.getElementById('ms-top-line');
+                    var eyebrow = document.getElementById('ms-eyebrow');
+                    var hwrap = document.getElementById('ms-heading-wrap');
+                    var solid = document.getElementById('ms-solid-heading');
+                    var strokes = document.querySelectorAll('.ms-stroke-text');
+                    var para = document.getElementById('ms-para');
+                    var accentL = document.querySelector('.ms-accent-line');
+                    var cols = document.getElementById('ms-cols');
+                    var cta = document.getElementById('ms-cta');
+                    var imgWrap = document.getElementById('ms-image-wrap');
+                    var badge = document.getElementById('ms-float-badge');
+
+                    // ── Master scroll-triggered timeline ──
+                    var tl = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: section,
+                            start: 'top 75%',
+                            once: true,
+                            onEnter: function () {
+                                topLine.classList.add('ms-line-active');
+                                if (accentL) { accentL.classList.add('ms-active'); }
+                            }
+                        }
+                    });
+
+                    // 1. Eyebrow slides in from left
+                    tl.to(eyebrow, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' });
+
+                    // 2. Heading fades in (stroke outline visible due to CSS)
+                    tl.to(solid, { opacity: 1, duration: 0.5, ease: 'power2.out' }, '-=0.2');
+
+                    // 3. Stroke → fill: "Empowering" word turns white
+                    var word1 = document.getElementById('ms-stroke-word1');
+                    var word2 = document.getElementById('ms-stroke-word2');
+                    tl.to(word1, {
+                        color: '#ffffff',
+                        webkitTextStroke: '0px transparent',
+                        duration: 1.0,
+                        ease: 'power2.inOut'
+                    }, '-=0.1');
+
+                    // 4. Stroke → fill: "Global Visionaries." turns lime
+                    tl.to(word2, {
+                        color: '#CFFF04',
+                        webkitTextStroke: '0px transparent',
+                        duration: 1.0,
+                        ease: 'power2.inOut'
+                    }, '-=0.7');
+
+                    // 5. Paragraph slides up
+                    tl.to(para, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4');
+
+                    // 6. Accent line reveal
+                    tl.to(accentL, { opacity: 1, duration: 0.4 }, '-=0.5');
+
+                    // 7. Mini stat cols slide up
+                    tl.to(cols, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3');
+
+                    // 8. CTA fades up
+                    tl.to(cta, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.4');
+
+                    // 9. Image slides in from right (parallel)
+                    tl.to(imgWrap, { opacity: 1, x: 0, duration: 1.0, ease: 'power3.out' }, '-=1.4');
+
+                    // 10. Badge slides in
+                    tl.to(badge, { opacity: 1, x: 0, duration: 0.6, ease: 'back.out(1.5)' }, '-=0.5');
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initMission);
+                } else {
+                    initMission();
+                }
+            })();
+        </script>
+
+        <!-- What We Do Section (Interactive Grid) -->
+        <section class="what-we-do py-20 bg-zinc-950 relative overflow-hidden">
+            <div class="container mx-auto px-6 md:px-24 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                    <div class="max-w-2xl">
+                        <span class="text-lime-400 font-black uppercase tracking-[0.3em] text-xs">02.
+                            Capabilities</span>
+                        <h2 class="text-4xl md:text-7xl font-black mt-4 sh-heading" id="sh-cap-heading">
+                            <span class="sh-word sh-white inline-block whitespace-nowrap"
+                                id="sh-cap-w1">Comprehensive</span>
+                            <span class="sh-word sh-lime inline-block whitespace-nowrap"
+                                id="sh-cap-w2">Engineering.</span>
+                        </h2>
+                    </div>
+                    <p class="text-gray-500 max-w-xs text-sm leading-relaxed mb-4">
+                        We offer a full spectrum of high-end IT services designed to scale with your ambition.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="capabilities-grid">
+                    <!-- Capability 1 -->
+                    <div
+                        class="group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 h-full flex flex-col">
+                        <div
+                            class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-10 group-hover:bg-lime-400 transition-colors duration-500">
+                            <i class="fa-solid fa-cloud text-xl text-white group-hover:text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Cloud Architecture</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8">Architecting resilient, scalable cloud
+                            infrastructures for modern enterprise needs.</p>
+                        <a href="Services.html"
+                            class="mt-auto text-lime-400 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:translate-x-2 transition-transform">Learn
+                            More ↗</a>
+                    </div>
+                    <!-- Capability 2 -->
+                    <div
+                        class="group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 h-full flex flex-col">
+                        <div
+                            class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-10 group-hover:bg-lime-400 transition-colors duration-500">
+                            <i class="fa-solid fa-code text-xl text-white group-hover:text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Custom Dev</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8">Building bespoke software solutions with
+                            clean, performant, and scalable code bases.</p>
+                        <a href="Services.html"
+                            class="mt-auto text-lime-400 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:translate-x-2 transition-transform">Learn
+                            More ↗</a>
+                    </div>
+                    <!-- Capability 3 -->
+                    <div
+                        class="group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 h-full flex flex-col">
+                        <div
+                            class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-10 group-hover:bg-lime-400 transition-colors duration-500">
+                            <i class="fa-solid fa-fingerprint text-xl text-white group-hover:text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Cyber Security</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8">Proactive defense systems and deep-layer
+                            security audits for total data protection.</p>
+                        <a href="Services.html"
+                            class="mt-auto text-lime-400 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:translate-x-2 transition-transform">Learn
+                            More ↗</a>
+                    </div>
+                    <!-- Capability 4 -->
+                    <div
+                        class="group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 h-full flex flex-col">
+                        <div
+                            class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-10 group-hover:bg-lime-400 transition-colors duration-500">
+                            <i class="fa-solid fa-brain text-xl text-white group-hover:text-black"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">AI Integration</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-8">Leveraging neural networks and LLMs to
+                            automate and optimize business workflows.</p>
+                        <a href="Services.html"
+                            class="mt-auto text-lime-400 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:translate-x-2 transition-transform">Learn
+                            More ↗</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="why-choose-us py-20 bg-black overflow-hidden">
+            <div class="container mx-auto px-6 md:px-24">
+                <div class="flex flex-col lg:flex-row items-center gap-24">
+                    <div class="lg:w-5/12 space-y-10" id="why-choose-content">
+                        <span class="text-lime-400 font-black uppercase tracking-[0.3em] text-xs anim-content-ltr">03.
+                            The
+                            Distinction</span>
+                        <h2 class="text-5xl md:text-7xl font-black leading-tight sh-heading anim-content-ltr"
+                            id="sh-why-heading">
+                            <span class="sh-word sh-white" id="sh-why-w1">Why Settle for</span><br>
+                            <span class="sh-word sh-lime" id="sh-why-w2">Ordinary?</span>
+                        </h2>
+                        <div class="space-y-8 pt-4">
+                            <div class="flex gap-6 group anim-content-ltr">
+                                <span class="text-lime-400 font-black text-2xl tracking-tighter w-8">01</span>
+                                <div>
+                                    <h4
+                                        class="text-white font-bold text-xl mb-2 group-hover:text-lime-400 transition-colors">
+                                        Elite Talent Only</h4>
+                                    <p class="text-gray-500 text-sm">We only hire the top 2% of engineers and designers
+                                        in the industry.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 group border-y border-white/5 py-8">
+                                <span class="text-lime-400 font-black text-2xl tracking-tighter w-8">02</span>
+                                <div>
+                                    <h4
+                                        class="text-white font-bold text-xl mb-2 group-hover:text-lime-400 transition-colors">
+                                        Agile at Core</h4>
+                                    <p class="text-gray-500 text-sm">No bureaucracy. Just rapid, focused development and
+                                        clear communication.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 group">
+                                <span class="text-lime-400 font-black text-2xl tracking-tighter w-8">03</span>
+                                <div>
+                                    <h4
+                                        class="text-white font-bold text-xl mb-2 group-hover:text-lime-400 transition-colors">
+                                        Future-Proofed</h4>
+                                    <p class="text-gray-500 text-sm">We build using technologies that will remain
+                                        relevant for the next decade.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-7/12 relative">
+                        <div class="relative rounded-[4rem] overflow-hidden group">
+                            <div
+                                class="absolute inset-0 bg-lime-400/20 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-1000 z-10">
+                            </div>
+                            <img src="./toWEBP (7)/pexels-mart-production-7255290.webp" alt="Why Choose Us"
+                                class="w-full h-[700px] object-cover scale-110 group-hover:scale-100 transition-transform duration-[2s]">
+                            <!-- Glass Overlays -->
+                            <div
+                                class="absolute top-10 right-10 p-8 bg-black/40 backdrop-blur-3xl rounded-3xl border border-white/10 z-20 max-w-xs animate-bounce-slow">
+                                <p class="text-white font-bold text-lg mb-2">99.9% Uptime</p>
+                                <p class="text-gray-400 text-xs">For all our infrastructure deployments since 2024.</p>
+                            </div>
+                            <div class="absolute bottom-10 left-10 p-8 bg-lime-400 backdrop-blur-3xl rounded-3xl z-20">
+                                <p class="text-black font-black text-3xl tracking-tighter">500+</p>
+                                <p class="text-black/60 text-[10px] font-bold uppercase tracking-widest">Global Partners
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Wall -->
+        <section class="stats-wall py-20 bg-lime-400">
+            <div class="container mx-auto px-6 md:px-24">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                    <div class="space-y-2">
+                        <div class="text-5xl md:text-7xl font-black text-black tracking-tighter counter-value"
+                            data-target="250" data-suffix="+">0</div>
+                        <div class="text-black/60 font-black uppercase text-xs tracking-widest">Happy Clients</div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-5xl md:text-7xl font-black text-black tracking-tighter counter-value"
+                            data-target="98" data-suffix="%">0</div>
+                        <div class="text-black/60 font-black uppercase text-xs tracking-widest">Project Rate</div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-5xl md:text-7xl font-black text-black tracking-tighter counter-value"
+                            data-target="15" data-suffix="+">0</div>
+                        <div class="text-black/60 font-black uppercase text-xs tracking-widest">Awards Won</div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-5xl md:text-7xl font-black text-black tracking-tighter counter-value"
+                            data-target="120" data-suffix="+">0</div>
+                        <div class="text-black/60 font-black uppercase text-xs tracking-widest">Team Experts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter Animation -->
+        <script>
+            (function () {
+                var counters = document.querySelectorAll('.counter-value');
+                var started = false;
+
+                function runCounters() {
+                    if (started) return;
+                    started = true;
+                    counters.forEach(function (el) {
+                        var target = parseInt(el.getAttribute('data-target'), 10);
+                        var suffix = el.getAttribute('data-suffix') || '';
+                        var duration = 2000;
+                        var startTs = null;
+                        function step(ts) {
+                            if (!startTs) startTs = ts;
+                            var progress = Math.min((ts - startTs) / duration, 1);
+                            var eased = 1 - Math.pow(1 - progress, 3);
+                            el.textContent = Math.floor(eased * target) + suffix;
+                            if (progress < 1) { requestAnimationFrame(step); }
+                            else { el.textContent = target + suffix; }
+                        }
+                        requestAnimationFrame(step);
+                    });
+                }
+
+                var section = document.querySelector('.stats-wall');
+                if (!section) return;
+                var obs = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) { runCounters(); obs.disconnect(); }
+                }, { threshold: 0.25 });
+                obs.observe(section);
+            })();
+        </script>
+
+        <!-- Final Premium CTA Section -->
+        <section class="final-cta py-24 bg-zinc-950 relative overflow-hidden">
+            <!-- Dynamic Background Image -->
+            <div class="absolute inset-0 opacity-20 grayscale hover:grayscale-0 transition-all duration-[3s] group">
+                <img src="./toWEBP (7)/pexels-creationhill-1681010.webp" alt="CTA BG"
+                    class="w-full h-full object-cover">
+            </div>
+            <!-- Glow Effect -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-lime-400/10 blur-[150px] rounded-full">
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <span class="text-lime-400 font-black uppercase tracking-[0.4em] text-xs mb-8 block">Project
+                    Inquiry</span>
+                <h2 class="text-6xl md:text-9xl font-black mb-16 tracking-tighter leading-none anim-content-ltr">
+                    START THE<br> <span class="gsap-stroke-heading">EVOLUTION.</span>
+                </h2>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <a href="404home.html"
+                        class="bg-white text-black px-16 py-8 rounded-full font-black uppercase text-sm tracking-widest hover:bg-lime-400 hover:scale-105 transition-all duration-500 shadow-2xl">
+                        Launch Project
+                    </a>
+                    <a href="404home.html"
+                        class="text-white font-black uppercase text-sm tracking-widest hover:text-lime-400 transition-colors flex items-center gap-4 group">
+                        Explore Method <span
+                            class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:border-lime-400 group-hover:rotate-45 transition-all"><i
+                                class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-32 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">© 2026 STACKLY Digital Agency. Built with Precision.</p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initPremiumPolishes() {
+            // Stroke Heading Reveal
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            // Directional Content LTR
+            ScrollTrigger.batch(".anim-content-ltr", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Directional Image RTL
+            ScrollTrigger.batch(".anim-image-rtl", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Counter Animation
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        let count = { val: 0 };
+                        gsap.to(count, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.floor(count.val).toString().padStart(2, '0') + suffix;
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // Initialize after DOM is ready
+        window.addEventListener('load', initPremiumPolishes);
+    </script>
+</body>
+
+</html>

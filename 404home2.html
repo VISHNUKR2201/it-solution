@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Lost in Space | STACKLY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Barlow+Condensed:300,400,500,600,700,800,900|Barlow:300,400,500,600,700,800,900&display=swap");
+
+        :root {
+            --m-01: #FB8A8A;
+            --m-02: #FFEDC0;
+            --bg-01: #695681;
+            --bg-02: #36184F;
+            --bg-03: #32243E;
+            --g-01: linear-gradient(90deg, #FFEDC0 0%, #FF9D87 100%);
+            --g-02: linear-gradient(90deg, #8077EA 13.7%, #EB73FF 94.65%);
+            --cubic: cubic-bezier(0.64, 0.01, 0.07, 1.65);
+            --circleShadow: inset 5px 20px 40px rgba(54, 24, 79, 0.25), inset 5px 0px 5px rgba(50, 36, 62, 0.3), inset 5px 5px 20px rgba(50, 36, 62, 0.25), 2px 2px 5px rgba(255, 255, 255, 0.2);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        p,
+        ul,
+        li,
+        button,
+        a,
+        i,
+        input,
+        body {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            border: 0;
+            -webkit-tap-highlight-color: transparent;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: "Barlow", sans-serif;
+            background: var(--bg-01);
+            overflow: hidden;
+        }
+
+        .about {
+            position: fixed;
+            z-index: 10;
+            bottom: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            transition: all 0.2s ease;
+        }
+
+        .about .bg_links {
+            width: 40px;
+            height: 40px;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            position: absolute;
+        }
+
+        .about .logo {
+            width: 40px;
+            height: 40px;
+            z-index: 9;
+            background-image: url("./toWEBP (7)/logo.webp");
+            background-size: 55%;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.9;
+            transition: all 1s 0.2s ease;
+            bottom: 0;
+            right: 0;
+            border-radius: 100%;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .about .social {
+            opacity: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .about .social .icon {
+            width: 100%;
+            height: 100%;
+            background-size: 20px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: transparent;
+            display: flex;
+            transition: all 0.2s ease, background-color 0.4s ease;
+            opacity: 0;
+            border-radius: 100%;
+        }
+
+        .about .social.portfolio .icon {
+            background-image: url("https://rafaelavlucas.github.io/assets/codepen/link.svg");
+            transition: all 0.8s ease;
+        }
+
+        .about .social.dribbble .icon {
+            background-image: url("https://rafaelavlucas.github.io/assets/codepen/dribbble.svg");
+            transition: all 0.3s ease;
+        }
+
+        .about .social.linkedin .icon {
+            background-image: url("https://rafaelavlucas.github.io/assets/codepen/linkedin.svg");
+            transition: all 0.8s ease;
+        }
+
+        .about:hover {
+            width: 105px;
+            height: 105px;
+            transition: all 0.6s var(--cubic);
+        }
+
+        .about:hover .logo {
+            opacity: 1;
+            transition: all 0.6s ease;
+        }
+
+        .about:hover .social {
+            opacity: 1;
+        }
+
+        .about:hover .social .icon {
+            opacity: 0.9;
+        }
+
+        .about:hover .social:hover .icon {
+            background-size: 65%;
+            opacity: 1;
+        }
+
+        .about:hover .social.portfolio {
+            right: 0;
+            bottom: calc(100% - 40px);
+            transition: all 0.3s 0s var(--cubic);
+        }
+
+        .about:hover .social.dribbble {
+            bottom: 45%;
+            right: 45%;
+            transition: all 0.3s 0.15s var(--cubic);
+        }
+
+        .about:hover .social.linkedin {
+            bottom: 0;
+            right: calc(100% - 40px);
+            transition: all 0.3s 0.25s var(--cubic);
+        }
+
+        nav .menu {
+            width: 100%;
+            height: 80px;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            box-sizing: border-box;
+            z-index: 3;
+        }
+
+        nav .menu .website_name {
+            opacity: 0.5;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        nav .menu .website_name:hover {
+            opacity: 1;
+        }
+
+        nav .menu .website_name img {
+            height: 40px;
+            width: auto;
+        }
+
+        .wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            margin: 0 auto;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            vertical-align: middle;
+        }
+
+        .one,
+        .two,
+        .three,
+        .circle,
+        .p404 {
+            width: 60%;
+            height: 60%;
+            top: 20% !important;
+            left: 20% !important;
+            min-width: 400px;
+            min-height: 400px;
+        }
+
+        .one .content,
+        .two .content,
+        .three .content {
+            width: 600px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: content 0.8s cubic-bezier(1, 0.06, 0.25, 1) backwards;
+        }
+
+        @keyframes content {
+            0% {
+                width: 0;
+            }
+        }
+
+        .piece {
+            width: 200px;
+            height: 80px;
+            display: flex;
+            position: absolute;
+            border-radius: 80px;
+            z-index: 1;
+            animation: pieceLeft 8s cubic-bezier(1, 0.06, 0.25, 1) infinite both;
+        }
+
+        @keyframes pieceLeft {
+            50% {
+                left: 80%;
+                width: 10%;
+            }
+        }
+
+        @keyframes pieceRight {
+            50% {
+                right: 80%;
+                width: 10%;
+            }
+        }
+
+        .text {
+            width: 60%;
+            height: 40%;
+            min-width: 400px;
+            min-height: 500px;
+            position: absolute;
+            margin: 40px 0;
+            animation: text 0.6s 1.8s ease backwards;
+        }
+
+        @keyframes text {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+        }
+
+        article {
+            width: 400px;
+            position: absolute;
+            bottom: 0;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        article p {
+            color: white;
+            font-size: 18px;
+            letter-spacing: 0.6px;
+            margin-bottom: 40px;
+            text-shadow: 6px 6px 10px var(--bg-03);
+        }
+
+        article button {
+            height: 40px;
+            padding: 0 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0px 15px 20px rgba(54, 24, 79, 0.5);
+            z-index: 3;
+            color: var(--bg-01);
+            background-color: white;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        article button:hover {
+            box-shadow: 0px 10px 10px -10px rgba(54, 24, 79, 0.5);
+            transform: translateY(5px);
+            background: var(--m-01);
+            color: white;
+        }
+
+        .p404 {
+            font-size: 200px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: white;
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            z-index: 2;
+            animation: anime404 0.6s cubic-bezier(0.3, 0.8, 1, 1.05) both;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes anime404 {
+            0% {
+                opacity: 0;
+                transform: scale(10) skew(20deg, 20deg);
+            }
+        }
+
+        .p404:nth-of-type(2) {
+            color: var(--bg-02);
+            z-index: 1;
+            animation-delay: 1s;
+            filter: blur(10px);
+            opacity: 0.8;
+        }
+
+        .circle {
+            position: absolute;
+        }
+
+        .circle:before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background-color: rgba(54, 24, 79, 0.2);
+            border-radius: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: var(--circleShadow);
+            animation: circle 0.8s cubic-bezier(1, 0.06, 0.25, 1) backwards;
+        }
+
+        @keyframes circle {
+            0% {
+                width: 0;
+                height: 0;
+            }
+        }
+
+        .one .content:before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background-color: rgba(54, 24, 79, 0.3);
+            border-radius: 100%;
+            box-shadow: var(--circleShadow);
+            animation: circle 0.8s 0.4s cubic-bezier(1, 0.06, 0.25, 1) backwards;
+        }
+
+        .one .content .piece {
+            background: var(--g-02);
+        }
+
+        .one .content .piece:nth-child(1) {
+            right: 15%;
+            top: 18%;
+            height: 30px;
+            width: 120px;
+            animation-delay: 0.5s;
+            animation-name: pieceRight;
+        }
+
+        .one .content .piece:nth-child(2) {
+            left: 15%;
+            top: 45%;
+            width: 150px;
+            height: 50px;
+            animation-delay: 1s;
+            animation-name: pieceLeft;
+        }
+
+        .one .content .piece:nth-child(3) {
+            left: 10%;
+            top: 75%;
+            height: 20px;
+            width: 70px;
+            animation-delay: 1.5s;
+            animation-name: pieceLeft;
+        }
+
+        .two .content .piece {
+            background: var(--g-01);
+        }
+
+        .two .content .piece:nth-child(1) {
+            left: 0%;
+            top: 25%;
+            height: 40px;
+            width: 120px;
+            animation-delay: 2s;
+            animation-name: pieceLeft;
+        }
+
+        .two .content .piece:nth-child(2) {
+            right: 15%;
+            top: 35%;
+            width: 180px;
+            height: 50px;
+            animation-delay: 2.5s;
+            animation-name: pieceRight;
+        }
+
+        .two .content .piece:nth-child(3) {
+            right: 10%;
+            top: 80%;
+            height: 20px;
+            width: 160px;
+            animation-delay: 3s;
+            animation-name: pieceRight;
+        }
+
+        .three .content .piece {
+            background: var(--m-01);
+        }
+
+        .three .content .piece:nth-child(1) {
+            left: 25%;
+            top: 35%;
+            height: 20px;
+            width: 80px;
+            animation-delay: 3.5s;
+            animation-name: pieceLeft;
+        }
+
+        .three .content .piece:nth-child(2) {
+            right: 10%;
+            top: 55%;
+            width: 140px;
+            height: 40px;
+            animation-delay: 4s;
+            animation-name: pieceRight;
+        }
+
+        .three .content .piece:nth-child(3) {
+            left: 40%;
+            top: 68%;
+            height: 20px;
+            width: 80px;
+            animation-delay: 4.5s;
+            animation-name: pieceLeft;
+        }
+
+        @media screen and (max-width: 799px) {
+
+            .one,
+            .two,
+            .three,
+            .circle,
+            .p404 {
+                width: 90%;
+                height: 90%;
+                top: 5% !important;
+                left: 5% !important;
+                min-width: 280px;
+                min-height: 280px;
+            }
+
+            .circle:before {
+                width: 400px;
+                height: 400px;
+            }
+
+            .one .content:before {
+                width: 300px;
+                height: 300px;
+            }
+
+            .p404 {
+                font-size: 100px;
+            }
+
+            .text {
+                min-height: 400px;
+                height: 80%;
+            }
+
+            article {
+                width: 100%;
+            }
+
+            nav .menu .menu_links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- about -->
+    <div class="about">
+        <a class="bg_links logo"></a>
+    </div>
+    <!-- end about -->
+
+    <nav>
+        <div class="menu">
+            <a href="index.html" class="website_name">
+                <img src="./toWEBP (7)/logo.webp" alt="STACKLY">
+            </a>
+            <div class="menu_icon">
+                <span class="icon"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="wrapper">
+        <div class="container">
+            <div id="scene" class="scene" data-hover-only="false">
+                <div class="circle" data-depth="1.2"></div>
+
+                <div class="one" data-depth="0.9">
+                    <div class="content">
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                    </div>
+                </div>
+
+                <div class="two" data-depth="0.60">
+                    <div class="content">
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                    </div>
+                </div>
+
+                <div class="three" data-depth="0.40">
+                    <div class="content">
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                        <span class="piece"></span>
+                    </div>
+                </div>
+
+                <p class="p404" data-depth="0.50">404</p>
+                <p class="p404" data-depth="0.10">404</p>
+            </div>
+
+            <div class="text">
+                <article>
+                    <p>Uh oh! Looks like you got lost. <br>Go back to the homepage if you dare!</p>
+                    <button onclick="window.location.href='home2.html'">back to home</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js"></script>
+    <script>
+        var scene = document.getElementById('scene');
+        var parallaxInstance = new Parallax(scene);
+    </script>
+</body>
+
+</html>

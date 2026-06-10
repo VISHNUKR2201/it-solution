@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STACKLY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black">
+    <!-- Custom Cursor -->
+
+    <!-- Preloader -->
+    <!-- New Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-animate">
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="#hero" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">About
+                    Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+            <!-- Hamburger (always visible) -->
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <!-- Desktop CTA -->
+            <a href="./404home.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-start pt-24 pb-12 overflow-y-auto opacity-0 pointer-events-none">
+        <!-- Close Button -->
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Nav Links -->
+        <nav class="flex flex-col items-center gap-5 text-center">
+            <div class="mobile-nav-item">
+                <div class="mobile-dropdown-btn">
+                    <span class="mobile-menu-trigger text-2xl font-black text-white hover:text-lime-400 transition cursor-pointer">HOME</span>
+                    <span class="mobile-arrow">⮟</span>
+                </div>
+                <div class="mobile-submenu">
+                    <a href="index.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 1</a>
+                    <a href="home2.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 2</a>
+                </div>
+            </div>
+            <a href="About.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US</a>
+            <a href="Services.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">SERVICES</a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">BLOG</a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT</a>
+            <a href="Login.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">LOGIN</a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD</a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-10 flex gap-5">
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div id="scroll-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <!-- Hero Section (Fossil Museum) -->
+    <section id="hero" class="fossil-hero">
+        <video class="fossil-hero-video" autoplay muted loop playsinline>
+            <source src="https://cdn.zajno.com/dev/codepen/fossil/fossil.mp4" type="video/mp4" />
+        </video>
+        <div class="fossil-container">
+            <div class="fossil-title-block">
+                <div class="fossil-title-h1">
+                    <div class="fossil-title-row fossil-title-row-1">
+                        <div class="fossil-charts-cont" id="eve"><span>Pro</span></div>
+                        <div class="fossil-charts-cont" id="ry"><span>spacing</span></div>
+                        <div class="fossil-charts-cont" id="fo"><span>Tech</span></div>
+                        <div class="fossil-charts-cont" id="ssil"><span>nology</span></div>
+                    </div>
+                    <div class="fossil-title-row fossil-title-row-2">
+                        <div class="fossil-charts-cont" id="tells"><span>For</span></div>
+                        <div class="fossil-charts-cont" id="a"><span>Smart</span></div>
+                        <div class="fossil-charts-cont" id="st"><span>IT</span></div>
+                        <div class="fossil-charts-cont" id="ory"><span>Solutions</span></div>
+                    </div>
+                </div>
+                <div class="fossil-first-desc">
+                    <span class="fossil-desc">Empowering your digital future</span>
+                </div>
+                <div class="fossil-second-desc">
+                    <span class="fossil-desc">Consult Now!</span>
+                </div>
+            </div>
+
+
+            <div class="fossil-scroll-to">
+                <div class="fossil-scroll-row"><span class="fossil-desc">Scroll to</span></div>
+                <div class="fossil-scroll-row"><span class="fossil-desc">find out more</span></div>
+            </div>
+
+            <a href="404home.html" class="fossil-book-btn flex">
+                <div class="fossil-book-circle" id="fossil-btn-circle"></div>
+                <div class="fossil-btn-text">
+                    <span class="fossil-desc" id="fossil-btn-label">Book your ticket</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Client Logos Marquee -->
+    <div class="logo-marquee-container">
+        <div class="logo-marquee-content" id="client-logos">
+            <!-- First Set -->
+            <div class="client-logo-item">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span class="marquee-logo-text">duragas</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span class="marquee-logo-text">Turbologo</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span class="marquee-logo-text">logotype</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span class="marquee-logo-text">SAFEGUARD</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-chess-knight"></i>
+                <span class="marquee-logo-text">TERRENO</span>
+            </div>
+            <!-- Second Set for Loop -->
+            <div class="client-logo-item">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span class="marquee-logo-text">duragas</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <span class="marquee-logo-text">Turbologo</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span class="marquee-logo-text">logotype</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span class="marquee-logo-text">SAFEGUARD</span>
+            </div>
+            <div class="client-logo-item">
+                <i class="fa-solid fa-chess-knight"></i>
+                <span class="marquee-logo-text">TERRENO</span>
+            </div>
+        </div>
+    </div>
+    <!-- Section 1: Best IT Solution -->
+    <section id="about" class="it-solution-section py-12 bg-black relative overflow-hidden">
+        <!-- Decorative Floating Shapes -->
+        <div
+            class="absolute top-10 left-1/2 -translate-x-1/2 w-20 h-20 border-4 border-lime-500/20 rounded-full opacity-20 floating-anim">
+        </div>
+        <div class="absolute bottom-20 right-10 w-8 h-8 flex items-center justify-center opacity-30 floating-anim-alt">
+            <i class="fa-solid fa-plus text-lime-400 text-2xl"></i>
+        </div>
+
+        <!-- Aurora Background Glow -->
+        <div class="aurora-glow aurora-2 opacity-20"></div>
+
+        <!-- Animated Space Background -->
+        <div class="background-container absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-asset">
+        </div>
+
+        <div class="container mx-auto px-6 md:px-24 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-10">
+                <!-- Left Column: Content & Skills -->
+                <div class="lg:w-1/2 space-y-10" id="it-sol-content">
+                    <div
+                        class="inline-flex items-center gap-2 bg-lime-400/10 px-4 py-2 rounded-full border border-lime-400/20">
+                        <i class="fa-solid fa-gear text-lime-400"></i>
+                        <span class="text-[11px] font-black uppercase tracking-widest text-lime-400">Best IT
+                            Solution</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white leading-[1.1] anim-content-ltr">
+                        End-to-End <span class="gsap-stroke-heading">IT Solutions</span> for Growing Businesses
+                    </h2>
+                    <p class="text-gray-400 text-xl leading-relaxed">
+                        We provide comprehensive technology services tailored to your unique business needs,
+                        ensuring scalability and security in an ever-evolving digital landscape.
+                    </p>
+
+                    <!-- Progress Bars -->
+                    <div class="space-y-8 pt-8 px-8 pb-10 bg-zinc-950 rounded-[2rem] border border-white/5 shadow-2xl">
+                        <div class="skill-item">
+                            <div class="flex justify-between items-end mb-3">
+                                <span class="text-lg font-bold text-white">IT Solution</span>
+                                <span class="text-lime-400 font-bold">98%</span>
+                            </div>
+                            <div class="h-3 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full bg-lime-400 rounded-full" data-width="98%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between items-end mb-3">
+                                <span class="text-lg font-bold text-white">Cyber Security</span>
+                                <span class="text-lime-400 font-bold">99%</span>
+                            </div>
+                            <div class="h-3 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full bg-lime-400 rounded-full" data-width="99%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="flex justify-between items-end mb-3">
+                                <span class="text-lg font-bold text-white">Cloud Solution</span>
+                                <span class="text-lime-400 font-bold">99%</span>
+                            </div>
+                            <div class="h-3 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div class="skill-fill h-full bg-lime-400 rounded-full" data-width="99%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="404home.html"
+                        class="bg-lime-400 text-black px-10 py-5 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white transition-all shadow-xl shadow-lime-900/20 mt-8 inline-block text-center">
+                        Discover Our Solutions <i class="fa-solid fa-arrow-right ml-2 -rotate-45"></i>
+                    </a>
+                </div>
+
+                <!-- Right Column: Image Collage -->
+                <div class="lg:w-1/2 relative" id="it-sol-images">
+                    <div class="relative z-10 flex items-center justify-center">
+                        <div class="border-8 border-black shadow-2xl rounded-3xl overflow-hidden reel-img-main w-4/5">
+                            <img src="./toWEBP (7)/technician-using-pc-data-center-update-server-tech-configuring-equipment.webp"
+                                alt="Work image 1" class="w-full h-auto anim-image-rtl">
+                        </div>
+                        <div
+                            class="absolute -bottom-10 -left-10 w-1/2 border-8 border-black shadow-2xl rounded-3xl overflow-hidden z-20 reel-img-sub brightness-75">
+                            <img src="./toWEBP (7)/system-administrators-monitoring-ai-llm-visualization-data-center-with-server-racks-rows-it.webp"
+                                alt="Work image 2" class="w-full h-auto anim-image-rtl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: How It's Work -->
+    <section id="process" class="process-section pt-10 pb-8 bg-black relative">
+        <!-- Animated Space Background -->
+        <div class="background-container absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-asset">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-10 max-w-4xl mx-auto space-y-6" id="process-header">
+                <div
+                    class="inline-flex items-center gap-2 bg-lime-400/10 backdrop-blur-md px-4 py-2 rounded-full border border-lime-400/20">
+                    <div class="w-6 h-6 bg-lime-400 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-gear text-black text-[10px] animate-spin-slow"></i>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-lime-400">How It's Work</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight anim-content-ltr">
+                    Expert IT Services Designed To<br class="hidden md:block"> <span class="gsap-stroke-heading">Elevate
+                        Your Business</span>
+                </h2>
+            </div>
+        </div>
+
+        <!-- The Dark Container (Process Diagram) -->
+        <div class="max-w-[1240px] mx-auto bg-zinc-950 border border-white/5 rounded-[4rem] px-8 pt-16 pb-20 mt-10 relative overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.5)]"
+            id="process-diagram-white-bg">
+            <div class="relative h-[600px] flex items-center justify-center" id="process-diagram-container">
+
+                <!-- SVG Connector Layer -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" id="connector-svg"
+                    preserveAspectRatio="none">
+                    <path d="" stroke="#CFFF04" stroke-width="1" stroke-dasharray="4 4" fill="none"
+                        class="connector-line" id="line-1" opacity="0.3" />
+                    <path d="" stroke="#CFFF04" stroke-width="1" stroke-dasharray="4 4" fill="none"
+                        class="connector-line" id="line-2" opacity="0.3" />
+                    <path d="" stroke="#CFFF04" stroke-width="1" stroke-dasharray="4 4" fill="none"
+                        class="connector-line" id="line-3" opacity="0.3" />
+                    <path d="" stroke="#CFFF04" stroke-width="1" stroke-dasharray="4 4" fill="none"
+                        class="connector-line" id="line-4" opacity="0.3" />
+                </svg>
+
+                <!-- Center Element (Hub) -->
+                <div
+                    class="relative z-20 w-64 h-64 rounded-full border-[10px] border-zinc-950 shadow-2xl overflow-hidden center-node-v2 ring-1 ring-white/10">
+                    <img src="./toWEBP (7)/modern-equipped-computer-lab.webp" alt="Professional overview"
+                        class="w-full h-full object-cover brightness-50">
+                    <!-- Glowing start dots on perimeter -->
+                    <div class="absolute top-1/4 left-0 w-4 h-4 bg-lime-400 rounded-full border-2 border-black hub-indicator-dot shadow-[0_0_10px_#CFFF04]"
+                        style="transform: translate(-50%, -50%)"></div>
+                    <div class="absolute bottom-1/4 left-0 w-4 h-4 bg-lime-400 rounded-full border-2 border-black hub-indicator-dot shadow-[0_0_10px_#CFFF04]"
+                        style="transform: translate(-50%, 50%)"></div>
+                    <div class="absolute top-1/4 right-0 w-4 h-4 bg-lime-400 rounded-full border-2 border-black hub-indicator-dot shadow-[0_0_10px_#CFFF04]"
+                        style="transform: translate(50%, -50%)"></div>
+                    <div class="absolute bottom-1/4 right-0 w-4 h-4 bg-lime-400 rounded-full border-2 border-black hub-indicator-dot shadow-[0_0_10px_#CFFF04]"
+                        style="transform: translate(50%, 50%)"></div>
+                </div>
+
+                <!-- Spoke Items -->
+                <!-- Top Left: 01 -->
+                <div class="absolute top-[8%] left-[5%] md:left-[10%] z-30 process-item" data-index="0">
+                    <div class="flex flex-col items-center gap-3">
+                        <div
+                            class="w-10 h-10 bg-lime-400 rounded-full flex items-center justify-center text-black font-black text-lg shadow-lg process-node">
+                            01</div>
+                        <div
+                            class="bg-gradient-to-br from-[#111] to-[#010101] border border-white/5 p-6 rounded-[2rem] shadow-2xl max-w-[260px] text-white process-content-card">
+                            <h4 class="text-xl font-bold mb-2">Discovery Consultation</h4>
+                            <p class="text-gray-400 text-xs leading-relaxed">With our intuitive interface and robust
+                                features, you buy, sell.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Left: 02 -->
+                <div class="absolute bottom-[12%] left-[5%] md:left-[15%] z-30 process-item" data-index="1">
+                    <div class="flex flex-col items-center gap-3">
+                        <div
+                            class="w-10 h-10 bg-black border-2 border-lime-400 rounded-full flex items-center justify-center text-lime-400 font-black text-lg shadow-lg process-node">
+                            02</div>
+                        <div
+                            class="bg-[#111] border border-white/5 p-6 rounded-[2rem] shadow-lg max-w-[260px] text-white process-content-card text-center">
+                            <h4 class="text-lg font-bold mb-1">Customized IT Strategy</h4>
+                            <p class="text-gray-400 text-xs leading-relaxed">Tailored IT roadmaps that align technology
+                                with your specific business objectives for sustainable growth.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Right: 03 -->
+                <div class="absolute top-[8%] right-[5%] md:right-[10%] z-30 process-item" data-index="2">
+                    <div class="flex flex-col items-center gap-3">
+                        <div
+                            class="w-10 h-10 bg-lime-400 rounded-full flex items-center justify-center text-black font-black text-lg shadow-lg process-node">
+                            03</div>
+                        <div
+                            class="bg-[#111] border border-white/5 p-6 rounded-[2rem] shadow-lg max-w-[260px] text-white process-content-card">
+                            <h4 class="text-lg font-bold mb-1">Quality Assurance</h4>
+                            <p class="text-gray-400 text-xs leading-relaxed">Rigorous testing and quality control
+                                processes to ensure your software is reliable, secure, and performant.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Right: 04 -->
+                <div class="absolute bottom-[12%] right-[5%] md:right-[15%] z-30 process-item" data-index="3">
+                    <div class="flex flex-col items-center gap-3">
+                        <div
+                            class="w-10 h-10 bg-lime-400 rounded-full flex items-center justify-center text-black font-black text-lg shadow-lg process-node">
+                            04</div>
+                        <div
+                            class="bg-[#111] border border-white/5 p-6 rounded-[2rem] shadow-lg max-w-[260px] text-white process-content-card">
+                            <h4 class="text-lg font-bold mb-1">24/7 Support</h4>
+                            <p class="text-gray-400 text-xs leading-relaxed">Dedicated expert support available around
+                                the clock to provide immediate assistance and ensure uptime.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Designing for the Future Section -->
+    <section id="services" class="future-section py-12 bg-black relative overflow-hidden">
+        <!-- Animated Space Background -->
+        <div class="background-container absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-asset">
+        </div>
+        <div class="container mx-auto px-6 md:px-24 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Left Column: Image & Floating Graphics -->
+                <div class="lg:w-1/2 relative" id="future-left">
+                    <div class="relative z-10">
+                        <!-- Main Image (Grayscale/Dark) -->
+                        <div
+                            class="relative overflow-hidden rounded-[40px] shadow-2xl max-w-[500px] mx-auto ring-1 ring-white/10">
+                            <img src="./toWEBP (7)/technician-using-pc-data-center-update-server-tech-configuring-equipment.webp"
+                                alt="Professional woman"
+                                class="future-main-img w-full h-auto transition-all duration-700 hover:scale-105">
+                        </div>
+
+                        <!-- Floating Graphics -->
+                        <div class="absolute -top-10 -left-10 z-20 floating-squiggle opacity-30">
+                            <svg width="120" height="120" viewBox="0 0 100 100" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 50C20 30 40 70 50 50C60 30 80 70 90 50" stroke="#CFFF04" stroke-width="4"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="absolute top-1/2 -right-10 z-20 floating-yellow-triangle">
+                            <div class="w-14 h-14 bg-lime-400 clip-triangle-left"></div>
+                        </div>
+                        <div class="absolute bottom-10 -left-12 z-20 floating-blue-triangle">
+                            <div class="w-20 h-20 bg-lime-400/20 border border-lime-400/40 clip-triangle-top-right">
+                            </div>
+                        </div>
+
+                        <!-- Floating Stat Cards -->
+                        <div
+                            class="absolute -bottom-10 left-0 lg:-left-5 z-30 floating-card-1 bg-zinc-950 border border-white/10 p-5 rounded-full shadow-2xl flex items-center gap-4">
+                            <div
+                                class="w-14 h-14 flex items-center justify-center border-4 border-lime-400 rounded-full">
+                                <span class="text-sm font-black text-white">80%</span>
+                            </div>
+                            <span class="text-[11px] font-black uppercase tracking-widest text-white">Project <br>
+                                Success</span>
+                        </div>
+                        <div
+                            class="absolute top-10 right-0 lg:-right-5 z-30 floating-card-2 bg-zinc-950 border border-white/10 p-5 rounded-full shadow-2xl flex items-center gap-4">
+                            <div
+                                class="w-14 h-14 flex items-center justify-center border-4 border-lime-400 rounded-full">
+                                <span class="text-sm font-black text-white">75%</span>
+                            </div>
+                            <span class="text-[11px] font-black uppercase tracking-widest text-white">Happy <br>
+                                Clients</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Content & CTA -->
+                <div class="lg:w-1/2 space-y-10" id="future-right">
+                    <div
+                        class="inline-flex items-center gap-2 bg-lime-400/10 border border-lime-400/20 px-5 py-2 rounded-full">
+                        <div class="w-2 h-2 bg-lime-400 rounded-full animate-pulse"></div>
+                        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-lime-400">Designing for the
+                            future</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white leading-[1.1] anim-content-ltr">
+                        We Prominent Truly Trusted <br> <span class="gsap-stroke-heading">IT Business</span> Solutions
+                    </h2>
+                    <p class="text-gray-400 text-xl leading-relaxed max-w-xl">
+                        We are web designers, developers, project managers, and digital marketing professionals
+                        dedicated to Creative and solutions using the latest trend.
+                    </p>
+
+                    <!-- Features Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-14 h-14 bg-lime-400/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-lime-400 transition-colors duration-500">
+                                <i
+                                    class="fa-solid fa-lightbulb text-2xl text-lime-400 group-hover:text-black transition-colors duration-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Our Ambition</h4>
+                                <p class="text-sm text-gray-400 leading-relaxed">Accelerating innovation for you with
+                                    smart tech.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-14 h-14 bg-lime-400/10 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-lime-400 transition-colors duration-500">
+                                <i
+                                    class="fa-solid fa-bullseye text-2xl text-lime-400 group-hover:text-black transition-colors duration-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-2">Our Purpose</h4>
+                                <p class="text-sm text-gray-400 leading-relaxed">Driving sustainable digital growth
+                                    globally.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="flex flex-wrap gap-10 py-8 border-y border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-lime-400/10 flex items-center justify-center">
+                                <i class="fa-solid fa-check text-xs text-lime-400"></i>
+                            </div>
+                            <span class="text-sm font-black text-white uppercase tracking-wider">No hidden
+                                fees.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-full bg-lime-400/10 flex items-center justify-center">
+                                <i class="fa-solid fa-check text-xs text-lime-400"></i>
+                            </div>
+                            <span class="text-sm font-black text-white uppercase tracking-wider">100% security.
+                                Guaranteed.</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA & Social Proof -->
+                    <div class="flex flex-col sm:flex-row items-center gap-12">
+                        <a href="404home.html"
+                            class="w-full sm:w-auto bg-lime-400 text-black px-12 py-5 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white transition-all shadow-2xl text-center">
+                            Get Started
+                        </a>
+                        <div class="flex items-center gap-5">
+                            <div class="flex -space-x-4">
+                                <img src="./toWEBP (7)/pexels-glassesshop-gs-1317359316-27523254.webp"
+                                    class="w-12 h-12 rounded-full border-4 border-black shadow-lg object-cover"
+                                    alt="User 1">
+                                <img src="./toWEBP (7)/pexels-italo-melo-881954-2379004.webp"
+                                    class="w-12 h-12 rounded-full border-4 border-black shadow-lg object-cover"
+                                    alt="User 2">
+                                <img src="./toWEBP (7)/pexels-glassesshop-gs-1317359316-27661934.webp"
+                                    class="w-12 h-12 rounded-full border-4 border-black shadow-lg object-cover"
+                                    alt="User 3">
+                                <div
+                                    class="w-12 h-12 rounded-full border-4 border-black bg-lime-400 flex items-center justify-center text-black text-[10px] font-bold shadow-lg">
+                                    +50</div>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-lime-400 font-black text-2xl leading-none">2.3M+</span>
+                                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">5000+
+                                    Client reviews</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Carousel Section -->
+    <section class="features-carousel-section py-8 bg-black px-6 md:px-24 overflow-hidden relative">
+        <!-- Space Background -->
+        <div class="features-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+
+        <div class="container mx-auto">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide">
+                        <div class="feature-card">
+                            <div class="card-image-wrap">
+                                <img src="./toWEBP (7)/system-administrators-monitoring-ai-llm-visualization-data-center-with-server-racks-rows-it.webp"
+                                    alt="Cyber Security">
+                            </div>
+                            <div class="card-content">
+                                <i class="fa-solid fa-shield-halved icon"></i>
+                                <div class="card-arrow text-black"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Cyber Security</h3>
+                                <p class="text-gray-400 text-sm">Protecting your digital assets with cutting-edge
+                                    security
+                                    solutions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide">
+                        <div class="feature-card">
+                            <div class="card-image-wrap">
+                                <img src="./toWEBP (7)/serviceman-server-hub-checking-documentation-supercomputers.webp"
+                                    alt="IT Support">
+                            </div>
+                            <div class="card-content">
+                                <i class="fa-solid fa-server icon"></i>
+                                <div class="card-arrow text-black"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Managed IT Support</h3>
+                                <p class="text-gray-400 text-sm">Reliable management for seamless
+                                    operations.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide">
+                        <div class="feature-card">
+                            <div class="card-image-wrap">
+                                <img src="./toWEBP (7)/modern-equipped-computer-lab.webp" alt="Cloud Computing">
+                            </div>
+                            <div class="card-content">
+                                <i class="fa-solid fa-cloud icon"></i>
+                                <div class="card-arrow text-black"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Cloud Computing</h3>
+                                <p class="text-gray-400 text-sm">Scalable cloud solutions to drive business agility and
+                                    growth.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide">
+                        <div class="feature-card">
+                            <div class="card-image-wrap">
+                                <img src="./toWEBP (7)/person-working-html-computer.webp" alt="Software Development">
+                            </div>
+                            <div class="card-content">
+                                <i class="fa-solid fa-code icon"></i>
+                                <div class="card-arrow text-black"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                <h3 class="text-2xl font-bold mb-4 mt-8 text-white">App Development</h3>
+                                <p class="text-gray-400 text-sm">Custom software tailored to your specific business
+                                    needs.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide">
+                        <div class="feature-card">
+                            <div class="card-image-wrap">
+                                <img src="./toWEBP (7)/slidebean-txoG5VLqsjM-unsplash.webp" alt="Digital Strategy">
+                            </div>
+                            <div class="card-content">
+                                <i class="fa-solid fa-chart-line icon"></i>
+                                <div class="card-arrow text-black"><i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                                <h3 class="text-2xl font-bold mb-4 mt-8 text-white">Digital Strategy</h3>
+                                <p class="text-gray-400 text-sm">Expert guidance to navigate the digital landscape
+                                    effectively.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="swiper-pagination mt-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Active Members Section (Team Carousel) -->
+    <section id="portfolio" class="active-members-section py-8 bg-black relative overflow-hidden">
+        <!-- Space Background -->
+        <div class="team-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24 relative z-10">
+            <!-- Header Area -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8" id="members-header">
+                <div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-[2px] bg-lime-400"></div>
+                        <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Our Active
+                            Members</span>
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight anim-content-ltr">
+                        Transforming Challenges into <br> <span class="gsap-stroke-heading">Seamless Solutions</span>
+                    </h2>
+                </div>
+                <!-- Custom Navigation Buttons -->
+                <div class="flex gap-4 pb-4">
+                    <button id="member-prev" aria-label="Previous member"
+                        class="w-14 h-14 rounded-full border border-lime-400 flex items-center justify-center text-lime-400 hover:bg-lime-400 hover:text-black hover:border-lime-400 transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="member-next" aria-label="Next member"
+                        class="w-14 h-14 rounded-full border border-lime-400 flex items-center justify-center text-lime-400 hover:bg-lime-400 hover:text-black hover:border-lime-400 transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Swiper Container -->
+            <div class="swiper memberSwiper">
+                <div class="swiper-wrapper">
+                    <!-- Member 1 -->
+                    <div class="swiper-slide">
+                        <div class="card-animation-layer">
+                            <div class="member-card">
+                                <div class="member-image-wrap">
+                                    <img src="./toWEBP (7)/lm2.webp" alt="Ralph Edwards">
+                                    <div class="member-overlay"></div>
+                                    <div class="member-socials">
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-twitter"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Ralph Edwards</h3>
+                                    <p class="member-role">Medical Assistant</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Member 2 -->
+                    <div class="swiper-slide">
+                        <div class="card-animation-layer">
+                            <div class="member-card">
+                                <div class="member-image-wrap">
+                                    <img src="./toWEBP (7)/leader5.webp" alt="Eleanor Pena" style="object-position: top;">
+                                    <div class="member-overlay"></div>
+                                    <div class="member-socials">
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-twitter"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Eleanor Pena</h3>
+                                    <p class="member-role">IT Specialist</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Member 3 -->
+                    <div class="swiper-slide">
+                        <div class="card-animation-layer">
+                            <div class="member-card">
+                                <div class="member-image-wrap">
+                                    <img src="./toWEBP (7)/lm3.webp" alt="Jerome Bell">
+                                    <div class="member-overlay"></div>
+                                    <div class="member-socials">
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-twitter"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Jerome Bell</h3>
+                                    <p class="member-role">Project Manager</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Member 4 -->
+                    <div class="swiper-slide">
+                        <div class="card-animation-layer">
+                            <div class="member-card">
+                                <div class="member-image-wrap">
+                                    <img src="./toWEBP (7)/lf2.webp" alt="Bessie Cooper">
+                                    <div class="member-overlay"></div>
+                                    <div class="member-socials">
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-twitter"></i></a>
+                                        <a href="#" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <h3 class="member-name">Bessie Cooper</h3>
+                                    <p class="member-role">Product Designer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Client Thoughts Section -->
+    <section id="testimonials" class="testimonials-section pt-8 pb-4 relative overflow-hidden bg-black">
+        <!-- Space Background -->
+        <div class="testimonials-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="wavy-pattern opacity-5 invert"></div>
+        <div class="container mx-auto px-10 relative z-20">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Static Quote Left -->
+                <div class="lg:w-1/3 relative" id="testimonial-static">
+                    <div class="testimonial-aura"></div>
+                    <div class="quote-circle">
+                        <span class="quote-mark">"</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Slider Right -->
+                <div class="lg:w-2/3 relative" id="testimonial-dynamic">
+                    <div class="swiper testimonialSwiper">
+                        <div class="swiper-wrapper">
+                            <!-- Slide 1 -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-content">
+                                    <div class="author-block mb-12">
+                                        <div class="author-img border-white/10 shadow-none"
+                                            style="background-image: url('./toWEBP (7)/lm3.webp');">
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xl font-bold text-white">Logan D</h4>
+                                            <p class="text-gray-400 text-sm">Founder, Marketing agency</p>
+                                        </div>
+                                    </div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Client Thoughts</h2>
+                                    <h3 class="text-2xl font-bold text-lime-400 mb-8 italic uppercase tracking-wider">
+                                        "SUPER & RELIABLE SERVICES"</h3>
+                                    <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">
+                                        Working with FTECH was a game-changer for our digital presence. Their
+                                        strategic approach to design and seamless execution of our complex project
+                                        was beyond our expectations. Truly reliable and innovative.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-content">
+                                    <div class="author-block mb-12">
+                                        <div class="author-img border-white/10 shadow-none"
+                                            style="background-image: url('./toWEBP (7)/leader5.webp');">
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xl font-bold text-white">Sarah Jenkins</h4>
+                                            <p class="text-gray-400 text-sm">CEO, TechStart Inc.</p>
+                                        </div>
+                                    </div>
+                                    <h2 class="text-2xl md:text-3xl font-bold text-white mb-6">Client Thoughts</h2>
+                                    <h3 class="text-2xl font-bold text-lime-400 mb-8 italic uppercase tracking-wider">
+                                        "INNOVATIVE SOLUTIONS"</h3>
+                                    <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">
+                                        The team at FTECH doesn't just build websites; they build digital
+                                        experiences. Their attention to detail and ability to translate our vision
+                                        into a stunning reality was impressive. Highly recommended.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Navigation -->
+                    <div class="flex items-center gap-4 mt-12" id="testimonial-nav">
+                        <button class="test-nav-btn prev">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button class="test-nav-btn next">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Capabilities Section -->
+    <section id="capabilities" class="capabilities-section relative bg-black overflow-hidden pt-10">
+        <!-- Space Background -->
+        <div class="capabilities-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <!-- Marquee Ribbons -->
+        <div class="marquee-containers space-y-2 mb-8">
+            <div class="marquee-ribbon bg-lime-400 py-6 overflow-hidden flex whitespace-nowrap">
+                <div class="marquee-inner flex gap-8 animate-scroll-left">
+                    <span class="text-4xl md:text-6xl font-black text-black">- CORE CONTRIBUTORS - DEVOPS - ZK
+                        ENGINEERS - BACKERS </span>
+                    <span class="text-4xl md:text-6xl font-black text-black">- CORE CONTRIBUTORS - DEVOPS - ZK
+                        ENGINEERS - BACKERS </span>
+                </div>
+            </div>
+            <div class="marquee-ribbon bg-black border-y border-white/20 py-6 overflow-hidden flex whitespace-nowrap">
+                <div class="marquee-inner-reverse flex gap-8 animate-scroll-right">
+                    <span class="text-4xl md:text-6xl font-black text-white">- CORE CONTRIBUTORS - DEVOPS - ZK
+                        ENGINEERS - BACKERS </span>
+                    <span class="text-4xl md:text-6xl font-black text-white">- CORE CONTRIBUTORS - DEVOPS - ZK
+                        ENGINEERS - BACKERS </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 md:px-24 pb-16 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-8 opacity-0 translate-y-10" id="capabilities-header">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-12 h-[2px] bg-lime-400"></div>
+                    <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Our
+                        Capabilities</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-white max-w-4xl mx-auto leading-tight anim-content-ltr">
+                    We Believe In The Power Of <br> <span class="gsap-stroke-heading">Individual Contribution</span>
+                </h2>
+            </div>
+
+            <!-- Designing for the Future (Capabilities Instance) -->
+            <div class="bg-[#0A0A0A] border border-white/5 rounded-[60px] p-8 md:p-20 shadow-2xl relative overflow-hidden"
+                id="capabilities-hub-new">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <!-- Left Column: Image & Floating Graphics -->
+                    <div class="lg:w-1/2 relative" id="cap-future-left">
+                        <div class="relative z-10">
+                            <!-- Main Image (Grayscale) -->
+                            <div
+                                class="relative overflow-hidden rounded-[40px] shadow-2xl max-w-[500px] mx-auto border-8 border-black/50">
+                                <img src="./toWEBP (7)/technician-using-pc-data-center-update-server-tech-configuring-equipment.webp"
+                                    alt="Capabilities Illustration"
+                                    class="future-main-img w-full h-auto transition-all duration-700 hover:scale-105">
+                            </div>
+
+                            <!-- Floating Graphics -->
+                            <div class="absolute -top-10 -left-10 z-20 floating-squiggle opacity-30">
+                                <img src="./toWEBP (7)/3.webp" alt="Decorative shape"
+                                    class="w-32 h-auto floating-anim invert">
+                            </div>
+                            <div class="absolute top-1/2 -right-10 z-20 floating-yellow-triangle">
+                                <div class="w-14 h-14 bg-lime-400 clip-triangle-left"></div>
+                            </div>
+                            <div class="absolute bottom-10 -left-12 z-20 floating-blue-triangle">
+                                <div class="w-20 h-20 bg-lime-400/20 border border-lime-400/40 clip-triangle-top-right">
+                                </div>
+                            </div>
+
+                            <!-- Floating Stat Cards -->
+                            <div
+                                class="absolute -bottom-10 left-0 lg:-left-5 z-30 floating-card-1 bg-black border border-white/10 p-5 rounded-full shadow-2xl flex items-center gap-4">
+                                <div
+                                    class="w-14 h-14 flex items-center justify-center border-4 border-lime-400 rounded-full">
+                                    <span class="text-sm font-black text-white">92%</span>
+                                </div>
+                                <span class="text-[11px] font-black uppercase tracking-widest text-white">Efficiency
+                                    <br> Boost</span>
+                            </div>
+                            <div
+                                class="absolute top-10 right-0 lg:-right-5 z-30 floating-card-2 bg-black border border-white/10 p-5 rounded-full shadow-2xl flex items-center gap-4">
+                                <div
+                                    class="w-14 h-14 flex items-center justify-center border-4 border-lime-400 rounded-full">
+                                    <span class="text-sm font-black text-white">100%</span>
+                                </div>
+                                <span class="text-[11px] font-black uppercase tracking-widest text-white">Global
+                                    <br> Reach</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Content & CTA -->
+                    <div class="lg:w-1/2 space-y-10" id="cap-future-right">
+                        <div
+                            class="inline-flex items-center gap-2 bg-lime-400/10 border border-lime-400/20 px-5 py-2 rounded-full">
+                            <div class="w-2 h-2 bg-lime-400 rounded-full animate-pulse"></div>
+                            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-lime-400">Innovating
+                                Architecture</span>
+                        </div>
+                        <h3 class="text-4xl md:text-6xl font-bold text-white leading-[1.1] anim-content-ltr">
+                            Scalable Digital <br> <span class="gsap-stroke-heading">Infrastructure</span> For Growth
+                        </h3>
+                        <p class="text-gray-400 text-lg leading-relaxed max-w-xl">
+                            Our capabilities span from legacy modernization to cloud-native development,
+                            ensuring your business remains prominent and truly trusted in the digital age.
+                        </p>
+
+                        <!-- Features Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="flex items-start gap-5 group">
+                                <div
+                                    class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-lime-400 transition-colors duration-500">
+                                    <i
+                                        class="fa-solid fa-cloud-arrow-up text-2xl text-lime-400 group-hover:text-black transition-colors duration-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white mb-2">Cloud Strategy</h4>
+                                    <p class="text-xs text-gray-500 leading-relaxed">Seamlessly migrate and scale your
+                                        operations.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-5 group">
+                                <div
+                                    class="w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-lime-400 transition-colors duration-500">
+                                    <i
+                                        class="fa-solid fa-shield-virus text-2xl text-lime-400 group-hover:text-black transition-colors duration-500"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-white mb-2">DevSecOps</h4>
+                                    <p class="text-xs text-gray-500 leading-relaxed">Integrated security at every step
+                                        of development.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA & Social Proof -->
+                        <div class="flex flex-col sm:flex-row items-center gap-12 pt-5">
+                            <a href="404home.html"
+                                class="w-full sm:w-auto bg-lime-400 text-black px-12 py-5 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white transition-all shadow-2xl text-center">
+                                Explore Capabilities
+                            </a>
+                            <div class="flex items-center gap-5">
+                                <div class="flex -space-x-4">
+                                    <img src="./toWEBP (7)/pexels-anfisa-eremina-1021202-1987343.webp"
+                                        class="w-12 h-12 rounded-full border-4 border-black shadow-lg object-cover"
+                                        alt="User A">
+                                    <img src="./toWEBP (7)/pexels-olly-874242.webp"
+                                        class="w-12 h-12 rounded-full border-4 border-black shadow-lg object-cover"
+                                        alt="User B">
+                                    <img src="./toWEBP (7)/pexels-kuldeep-singhania-1111658-2105493.webp"
+                                        class="w-12 h-12 rounded-full border-4 border-black shadow-lg object-cover"
+                                        alt="User C">
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-white font-black text-xl leading-none">Global Network</span>
+                                    <span
+                                        class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Join
+                                        our active ecosystem</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Price Section -->
+    <section id="pricing" class="pricing-section py-12 bg-black relative overflow-hidden">
+        <!-- Space Background -->
+        <div class="pricing-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Left Column -->
+                <div class="pricing-left">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-[2px] bg-lime-400"></div>
+                        <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Our Price</span>
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-bold text-white mb-16 leading-tight anim-content-ltr">
+                        We Believe Power Of <br> <span class="gsap-stroke-heading">Individual Contribution</span>
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <!-- Vertical Tabs -->
+                        <div class="pricing-tabs flex flex-col gap-6">
+                            <div class="pricing-tab active" data-tier="essential">
+                                <span class="tab-label">Essential</span>
+                            </div>
+                            <div class="pricing-tab" data-tier="premium">
+                                <span class="tab-label">Premium</span>
+                            </div>
+                            <div class="pricing-tab" data-tier="professional">
+                                <span class="tab-label">Professional</span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="pricing-context">
+                            <p class="text-gray-400 mb-10 leading-relaxed">
+                                We are web designers, developers, project managers digital agency dedicated to
+                                creating high-impact solutions.
+                            </p>
+                            <div class="counter-block">
+                                <div class="text-6xl font-black text-white mb-2 flex items-center">
+                                    <span class="counter-value" data-target="15" data-suffix="k+">0</span>
+                                </div>
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-widest leading-none">
+                                    Year's Experience <br> Digital Agency</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="pricing-card-container">
+                    <div
+                        class="pricing-card flex flex-col md:flex-row bg-zinc-950 border border-white/5 rounded-[40px] shadow-2xl overflow-hidden">
+                        <div class="p-10 md:w-3/5 flex flex-col">
+                            <div class="mb-8">
+                                <h3 class="text-4xl font-bold text-white mb-2" id="tier-title">Professional</h3>
+                                <p class="text-gray-500 text-sm">Great for Basic ui/ux design Needs</p>
+                            </div>
+
+                            <div class="mb-10 flex items-baseline gap-2">
+                                <span class="text-6xl font-black text-white">$100</span>
+                                <span class="text-gray-500 font-bold">/Month</span>
+                            </div>
+
+                            <div class="mb-10">
+                                <h4 class="text-sm font-black uppercase tracking-widest text-white mb-4">What's
+                                    Included:</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center gap-3 text-sm font-medium text-gray-400">
+                                        <div class="w-2 h-2 rounded-full bg-lime-400"></div> 100% Better Results
+                                    </li>
+                                    <li class="flex items-center gap-3 text-sm font-medium text-gray-400">
+                                        <div class="w-2 h-2 rounded-full bg-lime-400"></div> Valuable Industry
+                                        Insights
+                                    </li>
+                                    <li class="flex items-center gap-3 text-sm font-medium text-gray-400">
+                                        <div class="w-2 h-2 rounded-full bg-lime-400"></div> Priority 24/7 Support
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <a href="404home.html"
+                                class="bg-lime-400 text-black px-10 py-4 rounded-full font-black uppercase text-xs flex items-center justify-center gap-2 hover:scale-105 transition-transform mt-auto group">
+                                Get Started Now
+                                <i
+                                    class="fa-solid fa-arrow-up rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                            </a>
+                        </div>
+                        <div class="md:w-2/5 relative min-h-[300px]">
+                            <div class="absolute inset-0 bg-cover bg-center"
+                                style="background-image: url('./toWEBP (7)/pexels-creationhill-1681010.webp');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Blog Section -->
+    <section id="blog" class="blog-section py-12 relative overflow-hidden bg-black">
+        <!-- Space Background -->
+        <div class="blog-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24 mb-20 relative z-10">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <div class="w-12 h-[2px] bg-lime-400"></div>
+                    <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Our Blog</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-white max-w-4xl mx-auto leading-tight">
+                    Latest News & Articles <br> From The Blog
+                </h2>
+            </div>
+
+            <!-- Staggered Blog Posts -->
+            <div class="space-y-16">
+                <!-- Post 1 (Left Text, Right Image) -->
+                <div class="blog-post flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
+                    <div class="lg:w-1/2">
+                        <h3 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                            Content That Brings <br> Success Start Writing
+                        </h3>
+                        <p class="text-gray-400 mb-8 max-w-lg">
+                            We are web designers, developers, project managers digital agency dedicated to creating
+                            high-impact solutions.
+                        </p>
+                        <a href="404home.html"
+                            class="bg-lime-400 text-black px-8 py-3 rounded-full font-black uppercase text-xs flex items-center gap-2 hover:scale-105 transition-transform group max-w-fit">
+                            Read More <i
+                                class="fa-solid fa-arrow-right -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                        </a>
+                    </div>
+                    <div class="lg:w-1/2 relative group">
+                        <div class="blog-image-mask rounded-[40px] lg:rounded-l-[500px] overflow-hidden">
+                            <img src="./toWEBP (7)/modern-equipped-computer-lab.webp" alt="Blog 1"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                        <div
+                            class="absolute -top-6 -left-6 bg-zinc-900/80 backdrop-blur-md p-4 rounded-xl border border-white/10 z-20">
+                            <div
+                                class="flex items-center gap-2 text-white font-black text-xs tracking-widest uppercase">
+                                <i class="fa-regular fa-calendar-days text-lime-400"></i> April 30, 2024
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 (Left Image, Right Text) -->
+                <div class="blog-post flex flex-col lg:flex-row items-center gap-12 lg:gap-10">
+                    <div class="lg:w-1/2 relative group">
+                        <div class="blog-image-mask rounded-[40px] lg:rounded-r-[500px] overflow-hidden">
+                            <img src="./toWEBP (7)/standard-quality-control-concept-m.webp" alt="Blog 2"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        </div>
+                        <div
+                            class="absolute -top-6 -left-6 bg-zinc-900/80 backdrop-blur-md p-4 rounded-xl border border-white/10 z-20">
+                            <div
+                                class="flex items-center gap-2 text-white font-black text-xs tracking-widest uppercase">
+                                <i class="fa-regular fa-calendar-days text-lime-400"></i> May 1, 2024
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h3 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                            Start Writing Content <br> That Brings Success
+                        </h3>
+                        <p class="text-gray-400 mb-8 max-w-lg">
+                            We are web designers, developers, project managers digital agency dedicated to creating
+                            high-impact solutions.
+                        </p>
+                        <a href="404home.html"
+                            class="bg-lime-400 text-black px-8 py-3 rounded-full font-black uppercase text-xs flex items-center gap-2 hover:scale-105 transition-transform group max-w-fit">
+                            Read More <i
+                                class="fa-solid fa-arrow-right -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section relative py-8 bg-black overflow-hidden">
+        <!-- Space Background -->
+        <div class="contact-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <!-- Left: Form -->
+                <div class="contact-form-wrap">
+                    <div class="mb-12">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-[2px] bg-lime-400"></div>
+                            <span class="text-xs font-black uppercase tracking-[0.3em] text-lime-400">Contact Us</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white leading-tight">
+                            IT Team Do Grow <br> Your Business
+                        </h2>
+                    </div>
+
+                    <form id="contactForm" class="space-y-12" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="relative group">
+                                <input type="text" id="fullName" name="fullName" placeholder="Full name" required
+                                    class="contact-input bg-transparent border-b border-gray-800 w-full py-4 text-white focus:border-lime-400 outline-none transition-colors">
+                                <span class="error-message text-red-400 text-xs mt-1 hidden">Please enter your full
+                                    name</span>
+                            </div>
+                            <div class="relative group">
+                                <input type="email" id="email" name="email" placeholder="Email Address" required
+                                    class="contact-input bg-transparent border-b border-gray-800 w-full py-4 text-white focus:border-lime-400 outline-none transition-colors">
+                                <span class="error-message text-red-400 text-xs mt-1 hidden">Please enter a valid email
+                                    address</span>
+                            </div>
+                            <div class="relative group">
+                                <input type="tel" id="phone" name="phone" placeholder="Phone" required
+                                    class="contact-input bg-transparent border-b border-gray-800 w-full py-4 text-white focus:border-lime-400 outline-none transition-colors">
+                                <span class="error-message text-red-400 text-xs mt-1 hidden">Please enter your phone
+                                    number</span>
+                            </div>
+                            <div class="relative group">
+                                <input type="text" id="subject" name="subject" placeholder="Subject" required
+                                    class="contact-input bg-transparent border-b border-gray-800 w-full py-4 text-white focus:border-lime-400 outline-none transition-colors">
+                                <span class="error-message text-red-400 text-xs mt-1 hidden">Please enter a
+                                    subject</span>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                            <textarea id="message" name="message" placeholder="Message" rows="4" required
+                                class="contact-input bg-transparent border-b border-gray-800 w-full py-4 text-white focus:border-lime-400 outline-none transition-colors resize-none"></textarea>
+                            <span class="error-message text-red-400 text-xs mt-1 hidden">Please enter your
+                                message</span>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-lime-400 text-black py-4 rounded-full font-black uppercase text-sm flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform group">
+                            Message Now <i
+                                class="fa-solid fa-arrow-right -rotate-45 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Image Layout -->
+                <div class="contact-image relative">
+                    <img src="./toWEBP (7)/cta-2-img-1.webp" alt="Contact Lady"
+                        class="w-full rounded-[60px] object-cover h-[700px]">
+                </div>
+            </div>
+    </section>
+
+    <!-- Newsletter CTA Section -->
+    <section class="newsletter-section py-8 bg-black relative overflow-hidden">
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="bg-zinc-950 border border-white/5 rounded-[4rem] p-12 md:p-24 relative overflow-hidden group">
+                <!-- Background Glow -->
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-lime-400/10 blur-[120px] rounded-full"></div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-16 relative z-10">
+                    <!-- Left: Content -->
+                    <div class="lg:w-3/5 space-y-8">
+                        <div
+                            class="inline-flex items-center gap-2 bg-lime-400/10 px-4 py-2 rounded-full border border-lime-400/20">
+                            <i class="fa-solid fa-paper-plane text-lime-400 text-xs"></i>
+                            <span
+                                class="text-[10px] font-black uppercase tracking-widest text-lime-400">Newsletter</span>
+                        </div>
+                        <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight">
+                            Ready to Transform <br> Your Business?
+                        </h2>
+                        <p class="text-gray-400 text-lg max-w-xl">
+                            Subscribe to our newsletter and get the latest digital trends, insights, and
+                            technology solutions delivered straight to your inbox.
+                        </p>
+
+                        <!-- Premium Form -->
+                        <form id="newsletter-form"
+                            class="newsletter-form relative flex flex-col sm:block max-w-md group/form">
+                            <input type="email" id="newsletter-email" placeholder="Enter your email" required
+                                class="w-full bg-white/5 border border-white/10 py-5 px-8 rounded-full text-white outline-none focus:border-lime-400 transition-all duration-500">
+                            <button type="submit"
+                                class="mt-4 sm:mt-0 w-full sm:w-auto sm:absolute sm:top-1.5 sm:right-1.5 sm:bottom-1.5 bg-lime-400 text-black px-8 py-4 sm:py-0 rounded-full font-black uppercase text-xs hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                                Subscribe <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                        <p id="newsletter-error" class="text-red-400 text-sm mt-2 hidden">Please enter a valid email
+                            address</p>
+                    </div>
+
+                    <!-- Right: Animated Image -->
+                    <div class="lg:w-2/5 relative">
+                        <div class="newsletter-img-wrap relative">
+                            <img src="./toWEBP (7)/newsletter.webp" alt="Newsletter"
+                                class="w-full h-auto rounded-3xl newsletter-float shadow-2xl relative z-20">
+                            <!-- Decorative circles -->
+                            <div
+                                class="absolute -top-10 -right-10 w-40 h-40 border-2 border-lime-400/20 rounded-full animate-pulse">
+                            </div>
+                            <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-lime-400/20 blur-3xl rounded-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-16 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">© 2026 STACKLY Digital Agency. Built with Precision.</p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Tilt JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initPremiumPolishes() {
+            // Stroke Heading Reveal
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            // Directional Content LTR
+            ScrollTrigger.batch(".anim-content-ltr", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Directional Image RTL
+            ScrollTrigger.batch(".anim-image-rtl", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out" }),
+                start: "top 85%"
+            });
+
+            // Counter Animation
+            document.querySelectorAll('.counter-value').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const suffix = counter.dataset.suffix || '';
+
+                ScrollTrigger.create({
+                    trigger: counter,
+                    start: "top 90%",
+                    onEnter: () => {
+                        let count = { val: 0 };
+                        gsap.to(count, {
+                            val: target,
+                            duration: 2,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                counter.innerText = Math.floor(count.val).toString().padStart(2, '0') + suffix;
+                            }
+                        });
+                    },
+                    once: true
+                });
+            });
+        }
+
+        // Initialize after DOM is ready
+        window.addEventListener('load', initPremiumPolishes);
+
+        // Contact Form Validation
+        document.addEventListener('DOMContentLoaded', function () {
+            const contactForm = document.getElementById('contactForm');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get all form inputs
+                    const fullName = document.getElementById('fullName');
+                    const email = document.getElementById('email');
+                    const phone = document.getElementById('phone');
+                    const subject = document.getElementById('subject');
+                    const message = document.getElementById('message');
+
+                    // Reset all error messages
+                    const errorMessages = contactForm.querySelectorAll('.error-message');
+                    errorMessages.forEach(msg => msg.classList.add('hidden'));
+
+                    // Reset border colors
+                    const inputs = contactForm.querySelectorAll('.contact-input');
+                    inputs.forEach(input => {
+                        input.classList.remove('border-red-400');
+                        input.classList.add('border-gray-800');
+                    });
+
+                    let isValid = true;
+
+                    // Validate Full Name
+                    if (!fullName.value.trim()) {
+                        showError(fullName, 'Please enter your full name');
+                        isValid = false;
+                    }
+
+                    // Validate Email
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!email.value.trim()) {
+                        showError(email, 'Please enter your email address');
+                        isValid = false;
+                    } else if (!emailRegex.test(email.value.trim())) {
+                        showError(email, 'Please enter a valid email address');
+                        isValid = false;
+                    }
+
+                    // Validate Phone
+                    if (!phone.value.trim()) {
+                        showError(phone, 'Please enter your phone number');
+                        isValid = false;
+                    }
+
+                    // Validate Subject
+                    if (!subject.value.trim()) {
+                        showError(subject, 'Please enter a subject');
+                        isValid = false;
+                    }
+
+                    // Validate Message
+                    if (!message.value.trim()) {
+                        showError(message, 'Please enter your message');
+                        isValid = false;
+                    }
+
+                    // If all fields are valid, redirect to 404home.html
+                    if (isValid) {
+                        // Show success message (optional)
+                        alert('Thank you for your message! We will get back to you soon.');
+
+                        // Redirect to 404home.html
+                        window.location.href = '404home.html';
+                    } else {
+                        // Scroll to first error
+                        const firstError = contactForm.querySelector('.border-red-400');
+                        if (firstError) {
+                            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            firstError.focus();
+                        }
+                    }
+                });
+
+                // Helper function to show error
+                function showError(input, message) {
+                    input.classList.remove('border-gray-800');
+                    input.classList.add('border-red-400');
+                    const errorMsg = input.parentElement.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.textContent = message;
+                        errorMsg.classList.remove('hidden');
+                    }
+                }
+
+                // Real-time validation on blur
+                const formInputs = [fullName, email, phone, subject, message];
+                formInputs.forEach(input => {
+                    if (input) {
+                        input.addEventListener('blur', function () {
+                            if (this.value.trim()) {
+                                this.classList.remove('border-red-400');
+                                this.classList.add('border-gray-800');
+                                const errorMsg = this.parentElement.querySelector('.error-message');
+                                if (errorMsg) {
+                                    errorMsg.classList.add('hidden');
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        });
+
+        // Newsletter Form Validation
+        document.addEventListener('DOMContentLoaded', function () {
+            const newsletterForm = document.getElementById('newsletter-form');
+            const newsletterEmail = document.getElementById('newsletter-email');
+            const newsletterError = document.getElementById('newsletter-error');
+
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Reset error state
+                    newsletterError.classList.add('hidden');
+                    newsletterEmail.classList.remove('border-red-400');
+                    newsletterEmail.classList.add('border-white/10');
+
+                    // Get email value
+                    const emailValue = newsletterEmail.value.trim();
+
+                    // Email validation regex
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                    // Validate email
+                    if (!emailValue) {
+                        newsletterError.textContent = 'Please enter your email address';
+                        newsletterError.classList.remove('hidden');
+                        newsletterEmail.classList.remove('border-white/10');
+                        newsletterEmail.classList.add('border-red-400');
+                        newsletterEmail.focus();
+                        return;
+                    }
+
+                    if (!emailRegex.test(emailValue)) {
+                        newsletterError.textContent = 'Please enter a valid email address';
+                        newsletterError.classList.remove('hidden');
+                        newsletterEmail.classList.remove('border-white/10');
+                        newsletterEmail.classList.add('border-red-400');
+                        newsletterEmail.focus();
+                        return;
+                    }
+
+                    // If validation passes, show success and redirect
+                    alert('Thank you for subscribing to our newsletter!');
+                    window.location.href = '404home.html';
+                });
+
+                // Real-time validation on input
+                newsletterEmail.addEventListener('input', function () {
+                    if (this.value.trim()) {
+                        newsletterError.classList.add('hidden');
+                        this.classList.remove('border-red-400');
+                        this.classList.add('border-white/10');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

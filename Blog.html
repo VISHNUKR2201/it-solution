@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | STACKLY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black">
+    <!-- Custom Cursor -->
+
+    <!-- Preloader -->
+    <div id="preloader" class="new-preloader fixed inset-0 bg-black z-[9999] flex items-center justify-center">
+        <div class="blue-dot w-4 h-4 bg-lime-400 rounded-full"></div>
+    </div>
+
+    <!-- Shutter Overlay -->
+    <div id="shutter-left" class="fixed inset-0 w-1/2 bg-black z-[60]"></div>
+    <div id="shutter-right" class="fixed inset-y-0 right-0 w-1/2 bg-black z-[60]"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-5 md:px-12 py-4 md:py-6 flex justify-between items-center bg-transparent"
+        id="navbar">
+        <a href="index.html" class="flex items-center group">
+            <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo" class="h-10 md:h-12 w-auto brand-logo logo-reveal">
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex space-x-12 text-[14px] font-bold uppercase tracking-widest text-white">
+            <div class="nav-item-dropdown relative group">
+                <a href="index.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Home <span
+                        class="text-[10px] mt-1 transition-transform group-hover:rotate-180">⮟</span></a>
+                <!-- Dropdown Menu -->
+                <div
+                    class="dropdown-menu absolute top-full left-0 pt-4 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 z-50 min-w-[200px]">
+                    <div
+                        class="bg-zinc-950 border border-white/5 rounded-2xl p-4 shadow-2xl backdrop-blur-xl bg-black/80">
+                        <a href="home2.html"
+                            class="block px-4 py-2 hover:bg-lime-400 hover:text-black rounded-lg transition-all text-[12px]">Home
+                            2</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="About.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">About
+                    Us</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Services.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Services</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Blog.html" class="nav-link text-lime-400 transition flex items-center gap-1">Blog</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Contact.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Contact</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Login.html" class="nav-link hover:text-lime-400 transition flex items-center gap-1">Login</a>
+            </div>
+            <div class="nav-item-dropdown relative group">
+                <a href="Dashboard.html"
+                    class="nav-link hover:text-lime-400 transition flex items-center gap-1">Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-3">
+            <button id="menu-trigger" aria-label="Open navigation menu"
+                class="w-11 h-11 rounded-full bg-lime-400 flex flex-col items-center justify-center gap-[5px] cursor-pointer hover:scale-110 transition-transform flex-shrink-0">
+                <span class="w-5 h-[2px] bg-black block"></span>
+                <span class="w-3.5 h-[2px] bg-black block ml-auto mr-2"></span>
+                <span class="w-5 h-[2px] bg-black block"></span>
+            </button>
+            <a href="404home.html" aria-label="Get started"
+                class="hidden md:block bg-lime-400 text-black px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(207,255,4,0.5)] transition-all whitespace-nowrap text-center">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[2000] bg-black/97 backdrop-blur-xl flex flex-col items-center justify-start pt-24 pb-12 overflow-y-auto opacity-0 pointer-events-none">
+        <!-- Close Button -->
+        <button id="close-menu" aria-label="Close navigation menu"
+            class="absolute top-6 right-5 w-12 h-12 rounded-full bg-lime-400 flex items-center justify-center text-black text-xl hover:scale-110 transition-transform">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <!-- Nav Links -->
+        <nav class="flex flex-col items-center gap-5 text-center">
+            <div class="mobile-nav-item">
+                <div class="mobile-dropdown-btn">
+                    <span class="mobile-menu-trigger text-2xl font-black text-white hover:text-lime-400 transition cursor-pointer">HOME</span>
+                    <span class="mobile-arrow">⮟</span>
+                </div>
+                <div class="mobile-submenu">
+                    <a href="index.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 1</a>
+                    <a href="home2.html" class="mobile-submenu-link text-lg font-bold text-white hover:text-lime-400 block py-1.5">HOME 2</a>
+                </div>
+            </div>
+            <a href="About.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">ABOUT
+                US
+            </a>
+            <a href="Services.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">SERVICES
+            </a>
+            <a href="Blog.html"
+                class="mobile-nav-link text-2xl font-black text-lime-400 transition flex items-center justify-center gap-4">BLOG
+            </a>
+            <a href="Contact.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">CONTACT
+            </a>
+            <a href="Login.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">LOGIN
+            </a>
+            <a href="Dashboard.html"
+                class="mobile-nav-link text-2xl font-black text-white hover:text-lime-400 transition flex items-center justify-center gap-4">DASHBOARD
+            </a>
+        </nav>
+        <!-- Social Links -->
+        <div class="mt-10 flex gap-5">
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+            <a href="404home.html"
+                class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white text-xl hover:bg-lime-400 hover:text-black transition-all"><i
+                    class="fa-brands fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div id="scroll-top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- Content Section -->
+    <main class="pt-32 min-h-screen">
+        <!-- Blog Hero Section -->
+        <section class="blog-hero relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="./toWEBP (7)/pexels-creationhill-1681010.webp" alt="Blog Hero"
+                    class="w-full h-full object-cover opacity-60 anime-hero-bg">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <div
+                    class="inline-flex items-center gap-2 bg-lime-400/10 px-4 py-2 rounded-full border border-lime-400/20 mb-8 anime-fade-up">
+                    <span class="w-2 h-2 bg-lime-400 rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-black uppercase tracking-widest text-lime-400">Our Blog</span>
+                </div>
+                <h1 class="text-6xl md:text-9xl font-black text-white mb-8 tracking-tighter leading-none anime-title">
+                    INSIGHTS & <br> <span class="gsap-stroke-heading">ARTICLES.</span>
+                </h1>
+                <p class="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto anime-fade-up-delay">
+                    Exploring the intersection of elite engineering and human-centric design in the digital frontier.
+                </p>
+            </div>
+        </section>
+
+        <!-- Insights & Articles Section -->
+        <section class="insights-section py-20 bg-zinc-950 relative overflow-hidden">
+            <div class="container mx-auto px-6 md:px-24 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8">
+                    <div class="max-w-2xl anim-content-ltr">
+                        <span class="text-lime-400 font-black uppercase tracking-[0.3em] text-xs">01. Strategy</span>
+                        <h2 class="text-4xl md:text-7xl font-black mt-6 leading-tight">Digital <br
+                                class="hidden md:block"> <span class="gsap-stroke-heading">Transformation.</span></h2>
+                    </div>
+                    <p class="text-gray-300 max-w-xs text-sm leading-relaxed mb-4 anim-image-rtl">
+                        Deep dives into the methodologies and technologies driving modern enterprise resilience.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Insight 1 -->
+                    <div
+                        class="insight-card group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 anim-content-ltr">
+                        <div
+                            class="text-lime-400 text-4xl font-black mb-8 opacity-40 group-hover:opacity-100 transition-opacity">
+                            01</div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">The Future of AI in Enterprise</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-10">Implementing neural networks to automate
+                            complex legacy workflows and data processing.</p>
+                        <a href="404home.html"
+                            class="flex items-center gap-3 text-white font-black text-[10px] uppercase tracking-widest group-hover:text-lime-400 transition-colors">
+                            Explore Insight <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                        </a>
+                    </div>
+
+                    <!-- Insight 2 -->
+                    <div
+                        class="insight-card group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 anim-content-ltr">
+                        <div
+                            class="text-lime-400 text-4xl font-black mb-8 opacity-40 group-hover:opacity-100 transition-opacity">
+                            02</div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Cyber Resilience Strategies</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-10">Moving beyond perimeter defense to
+                            deep-layer proactive threat hunting and neutralization.</p>
+                        <a href="404home.html"
+                            class="flex items-center gap-3 text-white font-black text-[10px] uppercase tracking-widest group-hover:text-lime-400 transition-colors">
+                            Explore Insight <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                        </a>
+                    </div>
+
+                    <!-- Insight 3 -->
+                    <div
+                        class="insight-card group bg-black/40 backdrop-blur-xl border border-white/5 p-10 rounded-[2.5rem] hover:border-lime-400/40 transition-all duration-500 anim-content-ltr">
+                        <div
+                            class="text-lime-400 text-4xl font-black mb-8 opacity-40 group-hover:opacity-100 transition-opacity">
+                            03</div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Cloud-Native Architectures</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-10">Optimizing scalability through
+                            microservices and serverless infrastructure design.</p>
+                        <a href="404home.html"
+                            class="flex items-center gap-3 text-white font-black text-[10px] uppercase tracking-widest group-hover:text-lime-400 transition-colors">
+                            Explore Insight <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Articles Section -->
+        <section class="latest-articles py-20 bg-black overflow-hidden">
+            <div class="container mx-auto px-6 md:px-24">
+                <div class="text-center mb-16 md:mb-24 anim-content-ltr">
+                    <span class="text-lime-400 font-black uppercase tracking-[0.3em] text-xs">02. Fresh Content</span>
+                    <h2 class="text-4xl md:text-7xl font-black mt-6 leading-tight text-white">Latest <span
+                            class="gsap-stroke-heading">Articles.</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <!-- Article 1 -->
+                    <div class="article-item group flex flex-col md:flex-row gap-8 items-center">
+                        <div class="relative rounded-[3rem] overflow-hidden md:w-1/2 anim-image-rtl">
+                            <img src="./toWEBP (7)/christina-wocintechchat-com-m-FVgECvTjlBQ-unsplash.webp"
+                                alt="Article 1"
+                                class="w-full h-[400px] object-cover transition-transform duration-1000 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div
+                                class="absolute top-8 left-8 bg-lime-400 text-black px-4 py-2 rounded-full font-black text-[10px] uppercase tracking-widest">
+                                Technology</div>
+                        </div>
+                        <div class="md:w-1/2 anim-content-ltr">
+                            <div
+                                class="flex items-center gap-4 text-gray-400 text-xs font-bold uppercase tracking-widest mb-4">
+                                <span>April 30, 2024</span>
+                                <span class="w-1 h-1 bg-lime-400 rounded-full"></span>
+                                <span>Admin</span>
+                            </div>
+                            <h3
+                                class="text-3xl font-black text-white group-hover:text-lime-400 transition-colors mb-4 leading-tight">
+                                Scaling Enterprise Apps with Modern Web Standards</h3>
+                            <a href="404home.html"
+                                class="inline-flex items-center gap-2 text-white font-black text-xs uppercase tracking-widest hover:gap-4 transition-all">
+                                Read Full Article <i class="fa-solid fa-arrow-right text-lime-400 font-bold"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Article 2 -->
+                    <div class="article-item group flex flex-col md:flex-row gap-8 items-center">
+                        <div class="relative rounded-[3rem] overflow-hidden md:w-1/2 anim-image-rtl">
+                            <img src="./toWEBP (7)/standard-quality-control-concept-m.webp" alt="Article 2"
+                                class="w-full h-[400px] object-cover transition-transform duration-1000 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div
+                                class="absolute top-8 left-8 bg-white text-black px-4 py-2 rounded-full font-black text-[10px] uppercase tracking-widest">
+                                Strategy</div>
+                        </div>
+                        <div class="md:w-1/2 anim-content-ltr">
+                            <div
+                                class="flex items-center gap-4 text-gray-400 text-xs font-bold uppercase tracking-widest mb-4">
+                                <span>May 02, 2024</span>
+                                <span class="w-1 h-1 bg-lime-400 rounded-full"></span>
+                                <span>Solutions</span>
+                            </div>
+                            <h3
+                                class="text-3xl font-black text-white group-hover:text-lime-400 transition-colors mb-4 leading-tight">
+                                Design-Led Innovation in Post-Digital Era</h3>
+                            <a href="404home.html"
+                                class="inline-flex items-center gap-2 text-white font-black text-xs uppercase tracking-widest hover:gap-4 transition-all">
+                                Read Full Article <i class="fa-solid fa-arrow-right text-lime-400 font-bold"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Article 3 - NEW FEATURED -->
+                    <div class="article-item group md:col-span-2 overflow-hidden rounded-[3rem]">
+                        <div class="relative h-[400px] anim-image-rtl">
+                            <img src="./toWEBP (7)/person-working-html-computer.webp" alt="Article 3"
+                                class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/20 to-transparent"></div>
+                            <div class="absolute inset-0 flex items-center px-12 md:px-24 anim-content-ltr">
+                                <div class="max-w-xl">
+                                    <div
+                                        class="bg-lime-400 text-black px-4 py-2 rounded-full font-black text-[10px] uppercase tracking-widest mb-6 inline-block">
+                                        Deep Dive</div>
+                                    <h3 class="text-4xl md:text-5xl font-black text-white mb-6 leading-tight">Mastering
+                                        Cloud-Native Security for High-Scale Apps</h3>
+                                    <a href="#"
+                                        class="inline-flex items-center gap-2 text-white font-black text-xs uppercase tracking-widest hover:gap-4 transition-all">
+                                        Explore Technical Guide <i
+                                            class="fa-solid fa-arrow-right text-lime-400 font-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech & Design Insights Section (Horizontal Process or Tech Stack) -->
+        <section class="tech-insights py-20 bg-zinc-950 relative overflow-hidden">
+            <div class="container mx-auto px-6 md:px-24 text-center">
+                <div class="mb-16 md:mb-24 anim-scroll-reveal">
+                    <span class="text-lime-400 font-black uppercase tracking-[0.3em] text-xs">03. The Stack</span>
+                    <h2 class="text-4xl md:text-8xl font-black mt-6 tracking-tighter text-white">Tech & Design <br
+                            class="hidden md:block">
+                        <span class="gsap-stroke-heading">Insights.</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <!-- Tech Badge 1 -->
+                    <div
+                        class="group px-10 py-8 bg-black/40 border border-white/5 rounded-3xl hover:border-lime-400 transition-all duration-500 anim-scroll-stagger">
+                        <i
+                            class="fa-brands fa-aws text-4xl text-gray-500 group-hover:text-lime-400 transition-colors mb-4 block"></i>
+                        <span
+                            class="text-gray-500 group-hover:text-white font-black text-[10px] uppercase tracking-[0.2em] transition-colors">AWS
+                            Cloud</span>
+                    </div>
+                    <!-- Tech Badge 2 -->
+                    <div
+                        class="group px-10 py-8 bg-black/40 border border-white/5 rounded-3xl hover:border-lime-400 transition-all duration-500 anim-scroll-stagger">
+                        <i
+                            class="fa-brands fa-react text-4xl text-gray-500 group-hover:text-lime-400 transition-colors mb-4 block"></i>
+                        <span
+                            class="text-gray-500 group-hover:text-white font-black text-[10px] uppercase tracking-[0.2em] transition-colors">React
+                            Native</span>
+                    </div>
+                    <!-- Tech Badge 3 -->
+                    <div
+                        class="group px-10 py-8 bg-black/40 border border-white/5 rounded-3xl hover:border-lime-400 transition-all duration-500 anim-scroll-stagger">
+                        <i
+                            class="fa-brands fa-node-js text-4xl text-gray-500 group-hover:text-lime-400 transition-colors mb-4 block"></i>
+                        <span
+                            class="text-gray-500 group-hover:text-white font-black text-[10px] uppercase tracking-[0.2em] transition-colors">Node.js</span>
+                    </div>
+                    <!-- Tech Badge 4 -->
+                    <div
+                        class="group px-10 py-8 bg-black/40 border border-white/5 rounded-3xl hover:border-lime-400 transition-all duration-500 anim-scroll-stagger">
+                        <i
+                            class="fa-brands fa-docker text-4xl text-gray-500 group-hover:text-lime-400 transition-colors mb-4 block"></i>
+                        <span
+                            class="text-gray-500 group-hover:text-white font-black text-[10px] uppercase tracking-[0.2em] transition-colors">Dockerization</span>
+                    </div>
+                    <!-- Tech Badge 5 -->
+                    <div
+                        class="group px-10 py-8 bg-black/40 border border-white/5 rounded-3xl hover:border-lime-400 transition-all duration-500 anim-scroll-stagger">
+                        <i
+                            class="fa-brands fa-figma text-4xl text-gray-500 group-hover:text-lime-400 transition-colors mb-4 block"></i>
+                        <span
+                            class="text-gray-500 group-hover:text-white font-black text-[10px] uppercase tracking-[0.2em] transition-colors">UX
+                            Research</span>
+                    </div>
+                </div>
+
+                <!-- Big Background Text -->
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 text-[15vw] font-black text-white/[0.02] tracking-tighter leading-none select-none -mb-10 pointer-events-none">
+                    BUILDING THE FUTURE
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section Redesign -->
+    <footer class="footer-premium bg-black pt-32 pb-12 relative border-t border-zinc-900/50 overflow-hidden">
+        <!-- Space Background -->
+        <div class="footer-space-bg">
+            <div class="stars"></div>
+            <div class="twinkling"></div>
+            <div class="clouds"></div>
+            <img src="./toWEBP (7)/moon-localized.webp" alt="Moon" class="moon-img">
+        </div>
+        <div class="container mx-auto px-6 md:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4 space-y-10">
+                    <a href="index.html" class="flex items-center group">
+                        <img src="./toWEBP (7)/logo.webp" alt="STACKLY Logo"
+                            class="h-12 w-auto brand-logo logo-animate">
+                    </a>
+                    <p class="text-gray-400 text-lg leading-relaxed max-w-sm">
+                        Leading the digital frontier through precision-engineered technology and design-led innovation.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="404home.html" class="social-wall-link"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="footer-title">Navigation</h4>
+                    <ul class="footer-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Services.html">Services</a></li>
+                        <li><a href="Blog.html">Latest Blog</a></li>
+                        <li><a href="Contact.html">Contact</a></li>
+                        <li><a href="Login.html">Login</a></li>
+                        <li><a href="Dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-3">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-list contact-info">
+                        <li>
+                            <i class="fa-solid fa-location-dot text-lime-400"></i>
+                            <span>Aiswrya Complex, Nethaji Road, Coimbatore</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone text-lime-400"></i>
+                            <span>+1 (234) 567-890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope text-lime-400"></i>
+                            <span>hello@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-8">
+                <p class="text-zinc-500 text-sm font-medium">© 2026 STACKLY Digital Agency. Built with Precision.</p>
+                <div class="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Privacy</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Terms</a>
+                    <a href="404home.html" class="hover:text-lime-400 transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Blog Specific Premium Styles -->
+    <style>
+        .anim-content-ltr {
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+
+        .anim-image-rtl {
+            opacity: 0;
+            transform: translateX(60px);
+        }
+
+        .anim-scroll-stagger {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .anime-fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .anime-title {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+
+        .anime-fade-up-delay {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .insight-card:hover {
+            transform: translateY(-10px);
+            background: rgba(207, 255, 4, 0.05);
+        }
+
+        .tech-insights .group:hover {
+            background: rgba(207, 255, 4, 0.1);
+            transform: scale(1.05);
+        }
+
+        .anime-hero-bg {
+            filter: brightness(0.8) contrast(1.1);
+        }
+    </style>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initPremiumPolishes() {
+            // Hero Animations (Specific to Blog)
+            const heroTl = gsap.timeline();
+            heroTl.to(".anime-hero-bg", { scale: 1.1, duration: 10, repeat: -1, yoyo: true, ease: "none" })
+                .to(".anime-fade-up", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.5)
+                .to(".anime-title", { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "power4.out" }, "-=0.7")
+                .to(".anime-fade-up-delay", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.8");
+
+            // Standardized Reveals
+            ScrollTrigger.batch(".gsap-stroke-heading", {
+                onEnter: batch => batch.forEach(el => el.classList.add("is-active")),
+                start: "top 85%"
+            });
+
+            ScrollTrigger.batch(".anim-content-ltr", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out", overwrite: true }),
+                start: "top 85%"
+            });
+
+            ScrollTrigger.batch(".anim-image-rtl", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, x: 0, duration: 1.2, stagger: 0.15, ease: "power4.out", overwrite: true }),
+                start: "top 85%"
+            });
+
+            // Scroll Stagger Batch
+            ScrollTrigger.batch(".anim-scroll-stagger", {
+                onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: "back.out(1.7)", overwrite: true }),
+                start: "top 90%"
+            });
+
+            // Parallax Effects
+            gsap.to(".anime-hero-bg", {
+                y: "15%",
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".blog-hero",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        }
+
+        window.addEventListener('load', initPremiumPolishes);
+    </script>
+</body>
+
+</html>
